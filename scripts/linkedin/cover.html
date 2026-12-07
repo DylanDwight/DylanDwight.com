@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0a0a0c;--surface:#111114;--border:#2c2c33;--text:#ecedee;--muted:#96979d;--primary:#67d4ff;--display:'Inter Display','Inter',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1584px;height:396px;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.c{position:relative;width:1584px;height:396px;overflow:hidden;
+ background:radial-gradient(700px 380px at 92% 0%,color-mix(in oklch,var(--primary) 12%,transparent),transparent 70%),
+ linear-gradient(color-mix(in oklch,var(--primary) 7%,transparent) 1px,transparent 1px) 0 0/44px 44px,
+ linear-gradient(90deg,color-mix(in oklch,var(--primary) 7%,transparent) 1px,transparent 1px) 0 0/44px 44px,var(--bg)}
+.corner{position:absolute;width:24px;height:24px;border:0 solid var(--primary)}
+.tl{top:24px;left:24px;border-width:2px 0 0 2px}.br{bottom:24px;right:24px;border-width:0 2px 2px 0}
+.blk{position:absolute;right:200px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+.eyebrow{font:500 17px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+h1{font:700 58px/1.04 var(--display);letter-spacing:-.02em;margin-top:16px}
+h1 .a{color:var(--primary)}
+.url{margin-top:22px;font:500 19px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+.url b{color:var(--text);font-weight:500}
+.list{display:flex;gap:14px;margin-top:22px}
+.chip{font:500 20px/1 var(--mono);padding:14px 18px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.chip i{font-style:normal;color:var(--primary);margin-right:8px}
+.mark{position:absolute;right:200px;top:50%;transform:translateY(-50%);width:230px;filter:drop-shadow(0 0 28px rgba(56,189,248,.35))}
+.brand{position:absolute;right:480px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+.brand .n{font:700 60px/1 var(--display);letter-spacing:-.02em}
+.brand .t{margin-top:16px;font:500 18px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand .t b{color:var(--primary);font-weight:500}
+.divider{width:64px;height:2px;background:#ff9d3d;margin-top:22px}
+body.guides .c::after{content:"";position:absolute;left:198px;right:198px;top:0;bottom:0;outline:2px dashed #ff9d3d}
+body.guides .c::before{content:"";position:absolute;left:40px;top:180px;width:330px;height:330px;border-radius:50%;outline:2px dashed #f55;z-index:5}
+</style></head><body><div class="c" id="c"><span class="corner tl"></span><span class="corner br"></span></div>
+<script>
+const logo=`<svg class="mark" viewBox="0 0 64 60"><path d="M10 14 H16 A16 16 0 0 1 16 46 H10 Z" fill="#ecedee"/><path d="M54 14 H48 A16 16 0 0 0 48 46 H54 Z" fill="#ecedee"/><circle cx="32" cy="30" r="3" fill="#67d4ff"/></svg>`;
+const o={
+A:`<div class="blk"><p class="eyebrow">Web &amp; digital design</p><h1>Websites, brands and media<br>for <span class="a">small businesses.</span></h1><p class="url"><b>dylandwight.com</b> · Oregon Coast</p></div>`,
+B:`<div class="blk"><p class="eyebrow">Dylan Dwight · Web Design</p><h1>Websites that work <span class="a">for small businesses.</span></h1><div class="list"><span class="chip"><i>01</i>Get found on Google</span><span class="chip"><i>02</i>Look right on phones</span><span class="chip"><i>03</i>Take orders online</span></div></div>`,
+D:`<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.15) 0%,rgba(10,10,12,.55) 40%,rgba(10,10,12,.92) 72%),url(city.jpg) center/cover"></div><span class="corner tl" style="z-index:1"></span><span class="corner br" style="z-index:1"></span><div class="blk"><p class="eyebrow">Web &amp; digital design</p><h1>Websites, brands and media<br>for <span class="a">small businesses.</span></h1><p class="url"><b>dylandwight.com</b> · Oregon Coast</p></div>`,
+
+C1:`<div style="position:absolute;right:200px;top:50%;transform:translateY(-50%);width:300px;height:262px">
+  <div style="position:absolute;inset:0;border:1.5px solid #67d4ff"></div>
+  ${[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<i style="position:absolute;left:calc(${x}% - 6px);top:calc(${y}% - 6px);width:12px;height:12px;background:#0a0a0c;border:1.5px solid #67d4ff"></i>`).join('')}
+  <span style="position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font:500 14px/1 var(--mono);background:#67d4ff;color:#0a0a0c;padding:6px 8px;border-radius:4px">Logo · 64 × 60</span>
+  <svg viewBox="0 0 64 60" style="position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);filter:drop-shadow(0 0 26px rgba(56,189,248,.3))"><path d="M10 14 H16 A16 16 0 0 1 16 46 H10 Z" fill="#ecedee"/><path d="M54 14 H48 A16 16 0 0 0 48 46 H54 Z" fill="#ecedee"/><circle cx="32" cy="30" r="3" fill="#67d4ff"/></svg>
+</div>
+<div class="brand" style="right:560px"><p class="t" style="margin:0 0 18px;color:var(--primary)">Designer</p><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`,
+C2:`<svg viewBox="0 0 64 60" style="position:absolute;right:170px;top:50%;transform:translateY(-50%);width:330px;overflow:visible">
+  <g fill="none" stroke="#67d4ff" stroke-width=".22" opacity=".55">
+    <circle cx="16" cy="30" r="16" stroke-dasharray="1 .8"/><circle cx="48" cy="30" r="16" stroke-dasharray="1 .8"/>
+    <line x1="-6" y1="14" x2="70" y2="14"/><line x1="-6" y1="46" x2="70" y2="46"/><line x1="32" y1="2" x2="32" y2="58"/>
+    <line x1="-6" y1="30" x2="70" y2="30" stroke-dasharray=".6 .6"/>
+  </g>
+  <path d="M10 14 H16 A16 16 0 0 1 16 46 H10 Z" fill="#ecedee"/><path d="M54 14 H48 A16 16 0 0 0 48 46 H54 Z" fill="#ecedee"/><circle cx="32" cy="30" r="3" fill="#67d4ff"/>
+  <g fill="#0a0a0c" stroke="#67d4ff" stroke-width=".3"><rect x="15.2" y="13.2" width="1.6" height="1.6"/><rect x="15.2" y="45.2" width="1.6" height="1.6"/><rect x="47.2" y="13.2" width="1.6" height="1.6"/><rect x="47.2" y="45.2" width="1.6" height="1.6"/></g>
+</svg>
+<div class="brand" style="right:560px"><p class="t" style="margin:0 0 18px;color:var(--primary)">Designer</p><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`,
+ C:`${logo}<div class="brand"><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital design <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`
+};
+const q=new URLSearchParams(location.search);document.getElementById('c').insertAdjacentHTML('beforeend',o[q.get('o')||'A']);if(q.has('guides'))document.body.classList.add('guides');
+</script></body></html>
