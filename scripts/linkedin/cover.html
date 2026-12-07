@@ -23,6 +23,16 @@ h1 .a{color:var(--primary)}
 .brand .t{margin-top:16px;font:500 18px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .brand .t b{color:var(--primary);font-weight:500}
 .divider{width:64px;height:2px;background:#ff9d3d;margin-top:22px}
+/* warm variants: tie cover to the brick/ivy profile photo */
+.c.warm::before{content:"";position:absolute;left:-180px;bottom:-260px;width:820px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(186,102,66,.45),rgba(186,102,66,.16) 55%,transparent);pointer-events:none}
+.c.canvas{background:radial-gradient(700px 380px at 92% 0%,color-mix(in oklch,var(--primary) 11%,transparent),transparent 70%),
+ linear-gradient(rgba(255,170,120,.055) 1px,transparent 1px) 0 0/44px 44px,
+ linear-gradient(90deg,rgba(255,170,120,.055) 1px,transparent 1px) 0 0/44px 44px,#100d0c}
+.c.canvas .tl{border-color:#ff9d3d}
+.pf{position:absolute;left:52px;top:196px;width:320px;height:320px;z-index:2}
+.pf .bx{position:absolute;inset:0;border:1.5px solid #67d4ff}
+.pf i{position:absolute;width:12px;height:12px;background:#0a0a0c;border:1.5px solid #67d4ff}
+.pf .lb{position:absolute;left:calc(100% + 14px);top:14px;font:500 14px/1 var(--mono);background:#67d4ff;color:#0a0a0c;padding:6px 8px;border-radius:4px;white-space:nowrap}
 body.guides .c::after{content:"";position:absolute;left:198px;right:198px;top:0;bottom:0;outline:2px dashed #ff9d3d}
 body.guides .c::before{content:"";position:absolute;left:40px;top:180px;width:330px;height:330px;border-radius:50%;outline:2px dashed #f55;z-index:5}
 </style></head><body><div class="c" id="c"><span class="corner tl"></span><span class="corner br"></span></div>
@@ -52,5 +62,9 @@ C2:`<svg viewBox="0 0 64 60" style="position:absolute;right:170px;top:50%;transf
 <div class="brand" style="right:560px"><p class="t" style="margin:0 0 18px;color:var(--primary)">Designer</p><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`,
  C:`${logo}<div class="brand"><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital design <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`
 };
-const q=new URLSearchParams(location.search);document.getElementById('c').insertAdjacentHTML('beforeend',o[q.get('o')||'A']);if(q.has('guides'))document.body.classList.add('guides');
+o.W1=o.C1;o.W3=o.C1;
+o.W2=o.C1+`<div class="pf"><div class="bx"></div>${[[0,0],[100,0]].map(([x,y])=>`<i style="left:calc(${x}% - 6px);top:calc(${y}% - 6px)"></i>`).join('')}<span class="lb">Dylan · Designer</span></div>`;
+const q=new URLSearchParams(location.search);const k=q.get('o')||'A';const el=document.getElementById('c');
+if(/^W/.test(k))el.classList.add('warm');if(k==='W3')el.classList.add('canvas');
+el.insertAdjacentHTML('beforeend',o[k]);if(q.has('guides'))document.body.classList.add('guides');
 </script></body></html>
