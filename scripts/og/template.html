@@ -54,6 +54,25 @@
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .portrait::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 35%, transparent); border-radius: 16px; }
   .narrow h1, .narrow .lede { max-width: 640px; }
+
+  /* Phone-safe layout: LinkedIn's mobile Featured cards center-crop the image to about 1.3:1,
+     so everything important stays inside x 240–960 (720px), with margin to spare on wider phones. The grid and corners can bleed. */
+  .safe { padding: 56px 240px; }
+  .safe .corner.tl { left: 212px; }
+  .safe .corner.br { right: 212px; }
+  .safe .foot { left: 240px; right: 240px; bottom: 52px; font-size: 19px; }
+  .safe .brand { font-size: 17px; gap: 12px; }
+  .safe .brand svg { width: 28px; height: 26px; }
+  .safe .portrait { right: 240px; top: 124px; width: 236px; height: 316px; }
+  .safe .domain { position: absolute; right: 240px; top: 59px; font: 400 17px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .safe .cs-meta { position: absolute; left: 240px; top: 300px; width: 250px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .safe .cs-meta .result { margin-top: 22px; font-size: 16px; }
+  .safe .cs-meta .result strong { display: block; margin: 0 0 6px; font-size: 34px; }
+  .safe .shot { position: absolute; right: 240px; top: 290px; width: 440px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .safe .shot img { display: block; width: 100%; }
+  body.guides .card::after { content: ""; position: absolute; top: 0; bottom: 0; left: 240px; right: 240px;
+    outline: 2px dashed #ff9d3d; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -74,11 +93,9 @@
       <p class="lede" style="max-width:none">Clear, fast, responsive websites for independent businesses and creative work.</p>
       <div class="foot"><b>dylandwight.com</b><span>Remote</span></div>`,
     home: `
-      <div class="narrow">
-        <h1 style="margin-top:52px;font-size:56px;max-width:700px">Web design and front-end development for <span class="accent">independent businesses.</span></h1>
-        <p class="lede" style="font-size:23px;max-width:none">Freelance projects and junior front-end / web design roles.</p>
-      </div>
-      <div class="portrait" style="top:118px;height:340px;width:272px"><img src="${A}img/about/portrait.jpg"></div>
+      <h1 style="margin-top:52px;font-size:48px;max-width:440px">Web design and front-end development for <span class="accent">independent businesses.</span></h1>
+      <p class="lede" style="font-size:19px;max-width:440px;margin-top:20px;text-wrap:balance">Freelance projects and junior front-end / web design roles.</p>
+      <div class="portrait"><img src="${A}img/about/portrait.jpg"></div>
       <div class="foot"><b>dylandwight.com</b><span>Remote</span></div>`,
     about: `
       <div class="narrow">
@@ -105,27 +122,34 @@
       ${win(A + 'work/sand-dollar-home-desktop-860.jpg', 'left:740px;top:300px;width:420px')}
       <div class="foot" style="right:auto"><b>dylandwight.com/work</b></div>`,
     'sand-dollar': `
-      <p class="eyebrow">Case study · Restaurant website</p>
-      <h1 style="max-width:560px;font-size:50px">Sand Dollar Restaurant &amp;&nbsp;Lounge<span class="sub">Website Redesign</span></h1>
-      <p class="lede" style="font-size:20px;max-width:none;margin-top:18px">Rockaway Beach, Oregon · Shift4 / SkyTab</p>
-      <p class="result" style="max-width:520px;font-size:19px"><strong>100,000</strong> Google Business Profile views,<br>April–September 2026</p>
-      <img src="${A}work/sand-dollar/new-home-hero.webp" style="position:absolute;left:640px;top:126px;width:540px;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))">
-      <div class="foot" style="right:auto"><b>dylandwight.com/work/sand-dollar</b></div>`,
+      <span class="domain">dylandwight.com</span>
+      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study · Restaurant website</p>
+      <h1 style="font-size:40px;margin-top:12px">Sand Dollar Restaurant &amp;&nbsp;Lounge<span class="sub">Website Redesign</span></h1>
+      <div class="cs-meta">
+        <p>Rockaway Beach, Oregon · Shift4 / SkyTab</p>
+        <p class="result"><strong>100,000</strong>Google Business Profile views, April–September 2026</p>
+      </div>
+      <div class="shot"><img src="${A}work/sand-dollar/new-home-hero.webp"></div>`,
     'shoreline-electric': `
-      <p class="eyebrow">Case study · Electrician website</p>
-      <h1 style="max-width:560px;font-size:50px">Shoreline Electric<span class="sub">Website Redesign</span></h1>
-      <p class="lede" style="font-size:20px;max-width:none;margin-top:18px">Oregon Coast · Canva to Astro</p>
-      <p class="result" style="max-width:520px;font-size:19px"><strong>55 → 100</strong> mobile PageSpeed score,<br>October 2026</p>
-      <img src="${A}work/shoreline-electric/new-home-hero.webp" style="position:absolute;left:640px;top:126px;width:540px;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))">
-      <div class="foot" style="right:auto"><b>dylandwight.com/work/shoreline-electric</b></div>`,
+      <span class="domain">dylandwight.com</span>
+      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study · Electrician website</p>
+      <h1 style="font-size:40px;margin-top:12px">Shoreline Electric<span class="sub">Website Redesign</span></h1>
+      <div class="cs-meta">
+        <p>Oregon Coast · Canva to Astro</p>
+        <p class="result"><strong>55 → 100</strong>mobile PageSpeed score, October 2026</p>
+      </div>
+      <div class="shot"><img src="${A}work/shoreline-electric/new-home-hero.webp"></div>`,
     contact: `
       <p class="eyebrow">Contact</p>
       <h1 style="font-size:96px">Start a <span class="accent">project.</span></h1>
       <p class="lede" style="max-width:34ch">Tell me about your business or project. I aim to reply within two business days.</p>
       <div class="foot"><b>dylandwight.com/contact</b><span>Remote</span></div>`,
   };
-  const key = new URLSearchParams(location.search).get('p') || 'default';
+  const params = new URLSearchParams(location.search);
+  const key = params.get('p') || 'default';
   document.getElementById('content').innerHTML = pages[key];
+  if (['home', 'sand-dollar', 'shoreline-electric'].includes(key)) document.getElementById('card').classList.add('safe');
+  if (params.has('guides')) document.body.classList.add('guides');
 </script>
 </body>
 </html>
