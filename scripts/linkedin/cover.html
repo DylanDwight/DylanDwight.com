@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-:root{--bg:#0a0a0c;--surface:#111114;--border:#2c2c33;--text:#ecedee;--muted:#96979d;--primary:#67d4ff;--display:'Inter Display','Inter',sans-serif;--mono:'JetBrains Mono',monospace}
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0a0c;--surface:#111114;--border:#2c2c33;--text:#ecedee;--muted:#96979d;--primary:#67d4ff;--display:'Inter Tight','Inter',sans-serif;--mono:'Inter',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1584px;height:396px;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
 .c{position:relative;width:1584px;height:396px;overflow:hidden;
@@ -62,8 +62,9 @@ C2:`<svg viewBox="0 0 64 60" style="position:absolute;right:170px;top:50%;transf
 <div class="brand" style="right:560px"><p class="t" style="margin:0 0 18px;color:var(--primary)">Designer</p><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`,
  C:`${logo}<div class="brand"><p class="n">Dylan Dwight</p><p class="t">Web <b>·</b> Digital design <b>·</b> Media</p><div class="divider"></div><p class="url" style="margin-top:20px"><b>dylandwight.com</b></p></div>`
 };
-o.W1=o.C1;o.W3=o.C1;
+o.W1=o.C1;o.W3=o.C1;o.W4=o.C1.replace('Web <b>·</b> Digital <b>·</b> Media','Web <b>·</b> Digital');o.W5=o.C1.replace('Web <b>·</b> Digital <b>·</b> Media','Websites <b>·</b> Brands');o.W6=o.C1.replace('Web <b>·</b> Digital <b>·</b> Media','Websites <b>&amp;</b> Brands').replace('<b>dylandwight.com</b>','<b>DylanDwight.com</b>').replace('Logo · 64 × 60','Logo 64 × 60');
 o.W2=o.C1+`<div class="pf"><div class="bx"></div>${[[0,0],[100,0]].map(([x,y])=>`<i style="left:calc(${x}% - 6px);top:calc(${y}% - 6px)"></i>`).join('')}<span class="lb">Dylan · Designer</span></div>`;
+o.W7=o.W6.replace('right:200px;top:50%;transform:translateY(-50%);width:300px;height:262px','right:251px;top:50%;transform:translateY(-50%);width:198px;height:156px').replace('border:1.5px solid #67d4ff"></div>','border:1px solid rgba(103,212,255,.7)"></div>').replace(/calc\((\d+)% - 6px\)/g,'calc($1% - 4px)').split('width:12px;height:12px;background:#0a0a0c;border:1.5px solid #67d4ff').join('width:8px;height:8px;background:#0a0a0c;border:1px solid #67d4ff').replace('bottom:-38px;transform:translateX(-50%);font:500 14px/1 var(--mono);background:#67d4ff;color:#0a0a0c;padding:6px 8px;border-radius:4px','bottom:-26px;transform:translateX(-50%);font:500 11px/1 var(--mono);background:#67d4ff;color:#0a0a0c;padding:4px 6px;border-radius:3px;white-space:nowrap').replace('inset:26px;width:calc(100% - 52px);height:calc(100% - 52px)','inset:22px;width:calc(100% - 44px);height:calc(100% - 44px)').replace('<svg viewBox="0 0 64 60" style="position:absolute;inset:22px','<svg viewBox="10 14 44 32" style="position:absolute;inset:22px');
 const q=new URLSearchParams(location.search);const k=q.get('o')||'A';const el=document.getElementById('c');
 if(/^W/.test(k))el.classList.add('warm');if(k==='W3')el.classList.add('canvas');
 el.insertAdjacentHTML('beforeend',o[k]);if(q.has('guides'))document.body.classList.add('guides');

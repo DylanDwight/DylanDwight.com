@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@700&family=Inter:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0c; --surface: #111114; --border: #2c2c33; --rim: #2c2c33; --frame: #16161a; --pill: #0e0e11; --glyph: #78787f;
@@ -92,11 +92,16 @@
       <h1 style="max-width:900px">Web design and front-end development for <span class="accent">independent businesses.</span></h1>
       <p class="lede" style="max-width:none">Clear, fast, responsive websites for independent businesses and creative work.</p>
       <div class="foot"><b>dylandwight.com</b><span>Remote</span></div>`,
+    // Portfolio card (LinkedIn Featured): the blue nav logo tile is the focus, centered for the phone crop.
     home: `
-      <h1 style="margin-top:52px;font-size:48px;max-width:440px">Web design and front-end development for <span class="accent">independent businesses.</span></h1>
-      <p class="lede" style="font-size:19px;max-width:440px;margin-top:20px;text-wrap:balance">Freelance projects and junior front-end / web design roles.</p>
-      <div class="portrait"><img src="${A}img/about/portrait.jpg"></div>
-      <div class="foot"><b>dylandwight.com</b><span>Remote</span></div>`,
+      <style>#card .brand{display:none}</style>
+      <div style="position:absolute;left:50%;top:50%;width:900px;height:640px;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgb(56 189 248 / .16),transparent)"></div>
+      <div style="position:absolute;left:50%;top:150px;transform:translateX(-50%);width:260px;height:260px;border-radius:74px;
+        background:radial-gradient(120% 90% at 85% 100%, rgb(103 212 255 / .85), transparent 60%),linear-gradient(140deg,#082f49 0%,#0369a1 60%,#0ea5e9 100%);
+        box-shadow:inset 0 2px 0 rgb(255 255 255 / .25),inset 0 0 0 2px rgb(255 255 255 / .08),0 30px 90px -20px rgb(56 189 248 / .75),0 0 160px rgb(56 189 248 / .25)">
+        <svg viewBox="0 0 64 60" style="position:absolute;inset:37px;width:calc(100% - 74px);height:calc(100% - 74px)"><path d="M10 14 H16 A16 16 0 0 1 16 46 H10 Z" fill="#fff"/><path d="M54 14 H48 A16 16 0 0 0 48 46 H54 Z" fill="#fff"/><circle cx="32" cy="30" r="4.5" fill="#e0f7ff" style="filter:drop-shadow(0 0 3px #67d4ff) drop-shadow(0 0 6px #38bdf8)"/></svg>
+      </div>
+      <p style="position:absolute;left:0;right:0;top:466px;text-align:center;font:500 24px/1 Inter, sans-serif;letter-spacing:.02em;color:var(--text)">DylanDwight.com</p>`,
     about: `
       <div class="narrow">
         <p class="eyebrow">About</p>

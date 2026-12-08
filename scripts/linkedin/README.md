@@ -1,3 +1,6 @@
 # LinkedIn cover
 
-`cover.html` renders the LinkedIn profile cover (1584×396). Open it with `?o=C1` (the original cover), `?o=W1` (live: C1 with a warm backlight behind the profile photo), `?o=W2`, `?o=W3`, `?o=C2`, `?o=C` and so on, and add `&guides` to see the profile-photo and phone-crop safe areas. `cover-w1.png` is the exported live cover (W1); `cover-c1.png` is the earlier C1.
+`cover.html` renders the LinkedIn profile cover (1584×396) in Inter Tight + Inter. Open it with `?o=W7` for the live cover ("Websites & Brands", DylanDwight.com, tight Figma frame around the logo, warm glow behind the profile photo). Older options: `?o=C1`, `C2`, `C`, `W1`–`W6`. Add `&guides` to see the profile-photo and phone-crop safe areas.
+
+- `cover-final.png`: the exported live cover (W7)
+- `cover-w1.png`, `cover-c1.png`: earlier versions
