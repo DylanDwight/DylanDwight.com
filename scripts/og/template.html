@@ -144,6 +144,14 @@
         <p class="result"><strong>55 → 100</strong>mobile PageSpeed score, October 2026</p>
       </div>
       <div class="shot"><img src="${A}work/shoreline-electric/new-home-hero.webp"></div>`,
+    'studio-54x': `
+      <span class="domain">DylanDwight.com</span>
+      <p class="eyebrow" style="margin-top:46px;font-size:15px">Concept site: Photography studio</p>
+      <h1 style="font-size:40px;margin-top:12px">Studio 54X<span class="sub">Photography Studio Website</span></h1>
+      <div class="cs-meta">
+        <p>eCornell course project<br>HTML, CSS &amp; JavaScript</p>
+      </div>
+      <div class="shot"><img src="${A}work/studio-54x-home-desktop-1440.jpg"></div>`,
     contact: `
       <p class="eyebrow">Contact</p>
       <h1 style="font-size:96px">Start a <span class="accent">project.</span></h1>
@@ -153,7 +161,7 @@
   const params = new URLSearchParams(location.search);
   const key = params.get('p') || 'default';
   document.getElementById('content').innerHTML = pages[key];
-  if (['home', 'sand-dollar', 'shoreline-electric'].includes(key)) document.getElementById('card').classList.add('safe');
+  if (['home', 'sand-dollar', 'shoreline-electric', 'studio-54x'].includes(key)) document.getElementById('card').classList.add('safe');
   if (params.has('guides')) document.body.classList.add('guides');
 </script>
 </body>
