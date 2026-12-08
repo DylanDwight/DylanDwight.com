@@ -79,6 +79,7 @@ o.W14=o.W11.replace('right:251px;top:50%;transform:translateY(-50%);width:198px;
 
 o.W15=o.W13.replace('right:204px;top:50%','right:262px;top:50%').replace('<div class="brand" style="right:560px">','<div class="brand" style="right:572px">');
 
+o.W16=o.W15.replace('right:262px;top:50%','right:230px;top:50%').replace('<div class="brand" style="right:572px">','<div class="brand" style="right:540px">');
 const q=new URLSearchParams(location.search);const k=q.get('o')||'A';const el=document.getElementById('c');
 if(/^W/.test(k))el.classList.add('warm');if(k==='W3')el.classList.add('canvas');
 el.insertAdjacentHTML('beforeend',o[k]);if(q.has('guides'))document.body.classList.add('guides');
