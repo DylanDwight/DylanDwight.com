@@ -3,14 +3,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@700&family=Inter:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0c; --surface: #111114; --border: #2c2c33; --rim: #2c2c33; --frame: #16161a; --pill: #0e0e11; --glyph: #78787f;
     --text: #ecedee; --muted: #96979d; --primary: #67d4ff;
-    --display: 'Cabinet Grotesk', 'General Sans', 'Inter Display', 'Inter', sans-serif;
-    --body: 'General Sans', 'Inter', sans-serif;
-    --mono: 'JetBrains Mono', monospace;
+    --display: 'Inter Tight', 'Inter', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'Inter', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--body); }
@@ -91,7 +91,7 @@
     default: `
       <h1 style="max-width:900px">Web design and front-end development for <span class="accent">independent businesses.</span></h1>
       <p class="lede" style="max-width:none">Clear, fast, responsive websites for independent businesses and creative work.</p>
-      <div class="foot"><b>dylandwight.com</b><span>Remote</span></div>`,
+      <div class="foot"><b>DylanDwight.com</b><span>Remote</span></div>`,
     // Portfolio card (LinkedIn Featured): the blue nav logo tile is the focus, centered for the phone crop.
     home: `
       <style>#card .brand{display:none}</style>
@@ -109,7 +109,7 @@
         <div class="chips"><span class="chip accent">Open to junior roles</span><span class="chip">Freelance projects</span></div>
       </div>
       <div class="portrait" style="top:118px;height:340px;width:272px"><img src="${A}img/about/portrait.jpg"></div>
-      <div class="foot"><b>dylandwight.com/about</b><span>Remote</span></div>`,
+      <div class="foot"><b>DylanDwight.com/about</b><span>Remote</span></div>`,
     services: `
       <p class="eyebrow">Services</p>
       <h1 style="max-width:960px">Websites for independent businesses, <span class="accent">scoped and quoted per project.</span></h1>
@@ -117,7 +117,7 @@
         <span class="chip">Landing pages</span><span class="chip">Small-business websites</span><span class="chip">Website redesigns</span>
         <span class="chip">Responsive front-end builds</span><span class="chip">Brand direction</span><span class="chip">SEO &amp; accessibility</span><span class="chip">Maintenance &amp; support</span>
       </div>
-      <div class="foot"><b>dylandwight.com/services</b><span>Remote</span></div>`,
+      <div class="foot"><b>DylanDwight.com/services</b><span>Remote</span></div>`,
     work: `
       <p class="eyebrow">Work</p>
       <h1>Selected <span class="accent">projects.</span></h1>
@@ -125,22 +125,22 @@
       ${win(A + 'work/shoreline-electric-home-desktop-800.jpg', 'left:760px;top:112px;width:390px;transform:rotate(2deg)')}
       ${win(A + 'work/studio-54x-home-desktop-1440.jpg', 'left:640px;top:206px;width:390px;transform:rotate(-2deg)')}
       ${win(A + 'work/sand-dollar-home-desktop-860.jpg', 'left:740px;top:300px;width:420px')}
-      <div class="foot" style="right:auto"><b>dylandwight.com/work</b></div>`,
+      <div class="foot" style="right:auto"><b>DylanDwight.com/work</b></div>`,
     'sand-dollar': `
-      <span class="domain">dylandwight.com</span>
-      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study · Restaurant website</p>
+      <span class="domain">DylanDwight.com</span>
+      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study: Restaurant website</p>
       <h1 style="font-size:40px;margin-top:12px">Sand Dollar Restaurant &amp;&nbsp;Lounge<span class="sub">Website Redesign</span></h1>
       <div class="cs-meta">
-        <p>Rockaway Beach, Oregon · Shift4 / SkyTab</p>
+        <p>Rockaway Beach, Oregon<br>Shift4 / SkyTab</p>
         <p class="result"><strong>100,000</strong>Google Business Profile views, April–September 2026</p>
       </div>
       <div class="shot"><img src="${A}work/sand-dollar/new-home-hero.webp"></div>`,
     'shoreline-electric': `
-      <span class="domain">dylandwight.com</span>
-      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study · Electrician website</p>
+      <span class="domain">DylanDwight.com</span>
+      <p class="eyebrow" style="margin-top:46px;font-size:15px">Case study: Electrician website</p>
       <h1 style="font-size:40px;margin-top:12px">Shoreline Electric<span class="sub">Website Redesign</span></h1>
       <div class="cs-meta">
-        <p>Oregon Coast · Canva to Astro</p>
+        <p>Oregon Coast<br>Canva to Astro</p>
         <p class="result"><strong>55 → 100</strong>mobile PageSpeed score, October 2026</p>
       </div>
       <div class="shot"><img src="${A}work/shoreline-electric/new-home-hero.webp"></div>`,
@@ -148,7 +148,7 @@
       <p class="eyebrow">Contact</p>
       <h1 style="font-size:96px">Start a <span class="accent">project.</span></h1>
       <p class="lede" style="max-width:34ch">Tell me about your business or project. I aim to reply within two business days.</p>
-      <div class="foot"><b>dylandwight.com/contact</b><span>Remote</span></div>`,
+      <div class="foot"><b>DylanDwight.com/contact</b><span>Remote</span></div>`,
   };
   const params = new URLSearchParams(location.search);
   const key = params.get('p') || 'default';

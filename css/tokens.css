@@ -51,9 +51,9 @@
   --measure-narrow: 38ch;
   --measure-default: 60ch;
 
-  --font-display: 'Cabinet Grotesk', 'General Sans', system-ui, sans-serif;
-  --font-body: 'General Sans', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Inter', system-ui, sans-serif; /* labels and eyebrows: brand uses Inter only */
 
   /* Type scale */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
