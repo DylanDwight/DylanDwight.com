@@ -1747,3 +1747,8 @@ table.cs-table td:first-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero grid: fainter so it doesn't compete with the headline and intro copy */
+.hero .grid-texture {
+  opacity: 0.4;
+}
