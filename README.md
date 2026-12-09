@@ -1,6 +1,6 @@
 # DylanDwight.com
 
-Source code for [dylandwight.com](https://dylandwight.com) — the portfolio and services site of Dylan Dwight: web design and front-end development for restaurants, artists, musicians, and small businesses.
+Source code for [dylandwight.com](https://dylandwight.com) — the portfolio and services site of Dylan Dwight, web & digital designer: websites, brands & media for small businesses.
 
 ## Overview
 
@@ -18,18 +18,18 @@ A hand-built, dependency-free static site focused on clarity, accessibility, per
 ```
 index.html              Home
 services/index.html     Services
-about/index.html        About (copy from the Phase 1 spec, section 7)
-work/index.html         Work index (finished projects only; in-progress coursework stays on Home)
+about/index.html        About (hero photo + device graphic, ideology, background, training)
+work/index.html         Work index (Sand Dollar, Shoreline Electric, Studio 54X; résumé link under the projects)
 work/sand-dollar/index.html      Sand Dollar case study (HTML)
-work/sand-dollar-case-study.pdf   Sand Dollar case study PDF (kept, but no longer linked from the site)
 work/shoreline-electric/index.html   Shoreline Electric case study (HTML)
-resume/dylan-dwight-resume.pdf   Résumé (linked from the footer, drawer, and Work page)
+resume/dylan-dwight-resume.pdf   Résumé (linked from the phone menu and the bottom of the Work page)
 contact/index.html      Contact / project inquiry
 404.html                Not found (served automatically by Vercel)
 robots.txt, sitemap.xml
 favicon.ico, site.webmanifest   Root icon fallback and manifest (icons exported from assets/favicon.svg)
 
 css/
+  fonts.css             Self-hosted Inter Tight (headlines) + Inter (body), @font-face
   tokens.css            Colors, type scale, spacing, radii, shadows, fonts
   base.css              Reset, element defaults, focus styles, reduced motion, skip link
   components.css        Header, drawer, footer, buttons, cards, fact strip, process,
@@ -43,9 +43,13 @@ js/
   contact-form.js       Contact page inquiry form: inline validation, background submit to a Google Sheet,
                         unsent answers saved in localStorage for 24 hours
   reveal.js             Scroll reveal (disabled under reduced motion; no-JS safe)
+  hero-intro.js         About hero: entrance, B&W-to-color photo, phone CTA bubble, desktop arrow to the nav button
+  device-art.js         About hero: phone + laptop graphic loop ("and look amazing.")
 
 assets/
   favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png
+  fonts/                Inter Tight + Inter woff2 (latin, latin-ext)
+  img/about/            Portrait (Home) and background-removed cut-out + silhouette (About hero)
   work/                 Approved project screenshots
   icons/                SVG sources for the inline icons (see icons/README.md)
   og/                   1200×630 share images: one per page (og-home.png, og-work.png, …)
@@ -75,11 +79,11 @@ Then open http://localhost:8000. (Directory URLs such as `/services/` resolve to
 
 ## Deployment
 
-Hosted on Vercel, connected to this repository. Pull requests get preview deployments; `main` is production.
+Hosted on Vercel, connected to this repository. Pull requests get preview deployments; `main` is production. `.vercelignore` keeps `scripts/` and this README off the live site. `vercel.json` redirects the retired Sand Dollar PDF URL to the HTML case study.
 
 ## Tech
 
-HTML, CSS, and vanilla JavaScript. Typefaces: Cabinet Grotesk and General Sans (Fontshare) and JetBrains Mono (Google Fonts).
+HTML, CSS, and vanilla JavaScript. Typefaces: Inter Tight (headlines) and Inter (body), self-hosted in `assets/fonts/`.
 
 ## License
 
