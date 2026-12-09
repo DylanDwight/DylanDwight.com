@@ -2060,27 +2060,29 @@ html.intro-go .hero-actions .btn-primary {
   }
 }
 
-/* ---------- Home About: social tiles (Instagram, Facebook, LinkedIn, More about me) ---------- */
+/* ---------- Home About: social tiles (Instagram, Facebook, LinkedIn) + More about me link ---------- */
 .social-tiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   margin-top: var(--space-6);
-  max-width: 28rem;
+  max-width: 26rem;
 }
 .social-tile {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 4rem;
-  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2) var(--space-3);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--color-text);
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
@@ -2091,20 +2093,21 @@ html.intro-go .hero-actions .btn-primary {
   transform: translateY(-2px);
 }
 .social-tile-icon {
-  flex: none;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-lg);
   background: oklch(from var(--color-primary) l c h / 0.12);
   color: var(--color-primary);
-  overflow: hidden;
 }
 .social-tile-icon svg { width: 1.375rem; height: 1.375rem; }
-.social-tile--me .social-tile-icon { border-radius: var(--radius-full); background: var(--color-surface-2); }
-.social-tile--me .social-tile-icon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.about-more { margin-top: var(--space-6); }
 @media (prefers-reduced-motion: reduce) {
   .social-tile { transition: none; }
   .social-tile:hover, .social-tile:focus-visible { transform: none; }
 }
+
+/* ---------- About page hero: headline only, tighter bottom ---------- */
+.page-hero--about { padding-bottom: clamp(var(--space-6), 3vw, var(--space-10)); }
+.page-hero--about h1 { font-size: var(--text-3xl); line-height: 1.04; margin-top: 0; }
