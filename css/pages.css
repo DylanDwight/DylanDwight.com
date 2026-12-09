@@ -2705,15 +2705,6 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   }
 }
 
-/* ---------- Contact: hiring block ---------- */
-.contact-hiring-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-  margin-top: var(--space-4);
-}
-
 /* ---------- Work: résumé link under the projects ---------- */
 .work-resume {
   max-width: none;
