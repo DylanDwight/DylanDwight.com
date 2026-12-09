@@ -1254,3 +1254,11 @@ html.js [data-reveal].is-visible {
   box-shadow: var(--shadow-glow);
 }
 .footer-note { color: var(--color-text-subtle); }
+
+/* Phones: the menu already lists the pages, so the footer skips them
+   and keeps just the brand line and the social icons. */
+@media (max-width: 720px) {
+  .footer nav[aria-label="Footer"] {
+    display: none;
+  }
+}

@@ -187,7 +187,8 @@
 
   <!-- Landing intro. Runs before first paint, so the headline never flashes.
        It only adds temporary, decorative markup (word masks, selection frame,
-       cursor) and puts the headline back exactly as written when it is done. -->
+       cursor). When it is done the frame and cursor are removed; the words keep
+       their per-word boxes so nothing shifts when the intro ends. -->
   <script>
   (function () {
     var root = document.documentElement;
@@ -198,8 +199,18 @@
       if (done) return;
       done = true;
       if (h1 && original != null) {
-        h1.innerHTML = original;
-        h1.removeAttribute('aria-label');
+        // Keep the per-word boxes the visitor just watched settle (putting the
+        // plain text back re-kerns "Websites, brands" and nudges it ~1px).
+        // Only the decorative frame and cursor go; the words stay as laid out.
+        var ui = h1.querySelector('.intro-ui');
+        var masks = h1.querySelectorAll('.intro-w');
+        if (ui && masks.length) {
+          ui.remove();
+          for (var k = 0; k < masks.length; k++) masks[k].className = 'hero-w';
+        } else {
+          h1.innerHTML = original;
+          h1.removeAttribute('aria-label');
+        }
       }
       root.classList.remove('intro', 'intro-go');
     }
