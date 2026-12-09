@@ -1897,6 +1897,12 @@ html.intro .hero h1 {
   display: inline-block;
   clip-path: inset(-0.08em -0.08em -0.2em -0.08em);
 }
+/* After the intro, the words keep exactly the same boxes (no clip, no
+   animation), so the headline doesn't move by a pixel when it ends. */
+.hero-w,
+.hero-w > span {
+  display: inline-block;
+}
 .intro-w > span {
   display: inline-block;
   animation: intro-word 0.95s var(--ease-out) calc(0.14s + var(--i) * 0.06s) both;
@@ -2706,4 +2712,12 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   align-items: center;
   gap: var(--space-4) var(--space-6);
   margin-top: var(--space-4);
+}
+
+/* ---------- Work: résumé link under the projects ---------- */
+.work-resume {
+  max-width: none;
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-divider);
 }
