@@ -34,10 +34,10 @@
 <!-- Marks JS as available before first paint (progressive-enhancement styles key off html.js). -->
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Brand type: Inter Tight (headlines) + Inter (body and labels). -->
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/css/fonts.css" />
 
 <!-- About hero portrait: fetched early so the entrance can start without a wait. -->
 <link rel="preload" as="image" type="image/webp" href="/assets/img/about/portrait-cutout.webp" imagesrcset="/assets/img/about/portrait-cutout-480.webp 480w, /assets/img/about/portrait-cutout-720.webp 720w, /assets/img/about/portrait-cutout.webp 960w" imagesizes="(max-width: 860px) min(calc(100vw - 2.5rem), 360px), 420px" fetchpriority="high" />
