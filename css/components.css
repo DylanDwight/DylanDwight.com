@@ -1228,3 +1228,29 @@ html.js [data-reveal].is-visible {
   position: relative;
   margin-block: var(--space-8);
 }
+
+/* ---------- Footer: social icons + redesign note ---------- */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.footer-social-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.footer-social-link svg { width: 1.25rem; height: 1.25rem; }
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+.footer-note { color: var(--color-text-subtle); }

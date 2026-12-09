@@ -34,10 +34,10 @@
 <!-- Marks JS as available before first paint (progressive-enhancement styles key off html.js). -->
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Brand type: Inter Tight (headlines) + Inter (body and labels). -->
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/css/fonts.css" />
 
 <link rel="stylesheet" href="/css/tokens.css" />
 <link rel="stylesheet" href="/css/base.css" />
@@ -58,7 +58,7 @@
       "description": "Websites, brands & media for small businesses. Oregon Coast & remote.",
       "areaServed": "US",
       "founder": { "@id": "https://dylandwight.com/#person" },
-      "sameAs": ["https://www.instagram.com/dylandwight.design/", "https://www.facebook.com/profile.php?id=61596396358825", "https://www.linkedin.com/in/dylan-dwight/", "https://github.com/DylanDwight"],
+      "sameAs": ["https://www.instagram.com/dylandwight.design/", "https://www.facebook.com/profile.php?id=61596396358825", "https://www.linkedin.com/in/dylan-dwight/", "https://github.com/DylanDwight", "https://www.youtube.com/@DylanDwight"],
       "knowsAbout": ["Web design", "Graphic design", "Branding", "UX/UI design", "Responsive design", "Local SEO", "Google Business Profile", "Web accessibility", "Front-end development", "Website maintenance"]
     },
     {
@@ -70,7 +70,7 @@
       "email": "dylan@dylandwight.com",
       "telephone": "+1-347-379-3273",
       "worksFor": { "@id": "https://dylandwight.com/#business" },
-      "sameAs": ["https://www.instagram.com/dylandwight.design/", "https://www.linkedin.com/in/dylan-dwight/", "https://github.com/DylanDwight"]
+      "sameAs": ["https://www.instagram.com/dylandwight.design/", "https://www.linkedin.com/in/dylan-dwight/", "https://github.com/DylanDwight", "https://www.youtube.com/@DylanDwight"]
     },
     {
       "@type": "WebSite",
@@ -139,7 +139,7 @@
     <a href="https://www.instagram.com/dylandwight.design/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>
     <a href="https://www.facebook.com/profile.php?id=61596396358825" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
     <a href="https://www.linkedin.com/in/dylan-dwight/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-    <a href="https://github.com/DylanDwight" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="https://www.youtube.com/@DylanDwight" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a>
     <a href="/resume/dylan-dwight-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </div>
@@ -292,11 +292,30 @@
     </div>
   </section>
 
-  <section class="section" id="process" aria-labelledby="process-heading">
+  <section class="section" id="approach" aria-labelledby="approach-heading">
     <div class="wrap">
       <div class="section-intro">
         <div class="section-heading">
           <span class="section-index">07</span>
+          <h2 id="approach-heading">Approach</h2>
+        </div>
+        <p class="lede">I combine visual design, UX thinking, and front-end development.</p>
+      </div>
+      <div class="service-grid" data-reveal>
+        <div class="card service-item"><span class="service-index">WHAT I DO</span><h3>Content, interface, and code</h3><p>On a typical project that means structuring the content, designing the interface, and writing the HTML, CSS, and JavaScript.</p></div>
+        <div class="card service-item"><span class="service-index">HOW I WORK</span><h3>Visitor first, built by hand</h3><p>I start with what a visitor needs to do, not with a template. I build by hand so I understand every part of what ships, test on real devices, and keep the result maintainable for the person who owns it.</p></div>
+        <div class="card service-item"><span class="service-index">WHAT I CHECK</span><h3>The details that decide if a site works</h3><p>Information clarity, mobile usability, accessibility, performance, and real-world business utility. I'd rather tell you a feature isn't worth the budget than build it badly.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section" id="process" aria-labelledby="process-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="section-heading">
+          <span class="section-index">08</span>
           <h2 id="process-heading">How a project works</h2>
         </div>
       </div>
@@ -314,7 +333,7 @@
     <div class="wrap">
       <div class="section-intro">
         <div class="section-heading">
-          <span class="section-index">08</span>
+          <span class="section-index">09</span>
           <h2 id="expect-heading">What to expect</h2>
         </div>
       </div>
@@ -368,20 +387,18 @@
         </ul>
       </nav>
       <div>
-        <h2 class="footer-heading">Elsewhere</h2>
-        <ul class="footer-list">
-          <li><a href="mailto:dylan@dylandwight.com">dylan@dylandwight.com</a></li>
-          <li><a href="tel:+13473793273">(347) 379-3273</a></li>
-          <li><a href="https://www.instagram.com/dylandwight.design/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=61596396358825" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://www.linkedin.com/in/dylan-dwight/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://github.com/DylanDwight" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="/resume/dylan-dwight-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
+        <h2 class="footer-heading">Follow</h2>
+        <div class="footer-social">
+          <a class="footer-social-link" href="https://www.instagram.com/dylandwight.design/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61596396358825" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a class="footer-social-link" href="https://www.linkedin.com/in/dylan-dwight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="footer-social-link" href="https://www.youtube.com/@DylanDwight" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="m9.75 15.02 5.75-3.27-5.75-3.27v6.54z"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Dylan Dwight</span>
+      <span class="footer-note">This site is mid-redesign. A case study on why is on the way.</span>
       <a href="/contact/">Start a project →</a>
     </div>
   </div>
