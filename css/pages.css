@@ -2566,9 +2566,55 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   .ac-say p { font-size: 0.84rem; }
   .ac-say strong { font-size: 0.95rem; }
 }
-@media (min-width: 861px) and (max-width: 1199px) {
-  /* Mid widths: keep the bubble clear of the devices' check badge. */
-  .ac-say { left: -34%; top: 0; }
+@media (min-width: 721px) {
+  /* Wherever the nav shows its Start a project button, an arrow from
+     him points at it instead (js/hero-intro.js), so no bubble. */
+  .ac-say { display: none; }
+}
+
+/* Arrow from his head to the nav's Start a project button. Drawn by
+   js/hero-intro.js in page coordinates; fades away once you scroll. */
+.nav-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--color-primary);
+  transition: opacity 260ms ease-out;
+}
+.nav-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px oklch(from var(--color-primary) l c h / 0.55));
+}
+.nav-arrow.is-gone { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-arrow .na-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .nav-arrow .na-head { opacity: 0; }
+  .nav-arrow.is-drawn .na-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 700ms cubic-bezier(0.55, 0, 0.25, 1);
+  }
+  .nav-arrow.is-drawn .na-head {
+    opacity: 1;
+    transition: opacity 120ms ease-out 640ms;
+  }
+  /* The nav button answers with a quick glow when the arrow lands. */
+  .btn-nav-cta.is-nudged::after {
+    animation: nav-nudge 1100ms cubic-bezier(0.3, 0, 0.2, 1) 2;
+  }
+}
+@keyframes nav-nudge {
+  0%, 100% { box-shadow: 0 0 16px 1px oklch(from var(--color-primary) l c h / 0.28); }
+  35%      { box-shadow: 0 0 28px 6px oklch(from var(--color-primary) l c h / 0.7); }
 }
 
 @keyframes ah-hold {
