@@ -11,6 +11,28 @@
 
 const MAX_WAIT = 700;      // ms: never hold the hero back longer than this
 const ENTRANCE = 1300;     // ms: the longest entrance animation, with margin
+const COLOR_FALLBACK = 4500; // ms: turn him to color even if the devices never check
+
+// He starts black and white; when the devices' check badge first lands he
+// fades into color and the speech bubble pops in. Added once, never removed.
+function colorOnFirstCheck(hero) {
+  const art = hero.querySelector('[data-device-art]');
+  let done = false;
+  let observer;
+  const go = () => {
+    if (done) return;
+    done = true;
+    observer?.disconnect();
+    hero.classList.add('is-color');
+  };
+  if (art && 'MutationObserver' in window) {
+    observer = new MutationObserver(() => {
+      if (art.classList.contains('is-checked')) go();
+    });
+    observer.observe(art, { attributes: true, attributeFilter: ['class'] });
+  }
+  setTimeout(go, COLOR_FALLBACK);
+}
 
 export function initHeroIntro() {
   const hero = document.querySelector('[data-hero-intro]');
@@ -18,7 +40,7 @@ export function initHeroIntro() {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
-    hero.classList.add('is-in', 'is-done');
+    hero.classList.add('is-in', 'is-done', 'is-color');
     return Promise.resolve();
   }
 
@@ -26,8 +48,7 @@ export function initHeroIntro() {
   if (document.fonts?.load) {
     waits.push(document.fonts.load('700 1em "Inter Tight"', 'Websites'));
   }
-  const img = hero.querySelector('img.ac-photo');
-  if (img) {
+  hero.querySelectorAll('img.ac-photo, img.ac-line').forEach((img) => {
     waits.push(
       typeof img.decode === 'function'
         ? img.decode()
@@ -36,7 +57,7 @@ export function initHeroIntro() {
             else ['load', 'error'].forEach((t) => img.addEventListener(t, done, { once: true }));
           })
     );
-  }
+  });
 
   const ready = Promise.allSettled(waits);
   const timeout = new Promise((done) => setTimeout(done, MAX_WAIT));
@@ -52,6 +73,7 @@ export function initHeroIntro() {
           started = true;
           hero.classList.add('is-in');
           setTimeout(() => hero.classList.add('is-done'), ENTRANCE);
+          colorOnFirstCheck(hero);
           done();
         };
         requestAnimationFrame(start);
