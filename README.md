@@ -57,6 +57,7 @@ Paths are root-relative (`/css/...`, `/js/...`) so nested pages resolve correctl
 ## Conventions
 
 - An inline script in `<head>` adds `html.js` before first paint; progressive-enhancement styles key off it.
+- Landing intro (home page only): a two-second entrance that plays once per page load. Styles are under "Home: landing intro" in `css/pages.css`; the two small inline scripts in `index.html` (one in `<head>`, one right after the hero) switch it on and clean up after it. It never runs under `prefers-reduced-motion`, without JavaScript, or for links to a section such as `/#work`. To remove it, delete those two scripts (keep the `js` class line) and that CSS block.
 - Text colors: `--color-text-subtle` is the quietest color allowed for words (WCAG AA). `--color-text-faint` is for decorative rules only.
 - Icons are inlined SVGs; edit the source in `assets/icons/` and update the inline copies.
 - Share images: edit copy and layout in `scripts/og/template.html`, then run `node scripts/og/render.mjs` (needs Playwright + Chromium). A new page gets a new key in both files and its own `og:image` / `twitter:image` tags.
