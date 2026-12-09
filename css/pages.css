@@ -2407,3 +2407,163 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   .device-art .da-check { opacity: 1; transform: translateZ(2.4em); transition: none; }
   .device-art .da-bubble { opacity: 0; transition: none; }
 }
+
+
+/* ---------- About hero: cut-out portrait + entrance ----------
+   The portrait is a background-removed cut-out (no panel), with a
+   thin signal-blue outline traced around the silhouette and a soft
+   blue glow behind it. Layers, back to front:
+     .ac-halo   round blue wash behind him (not masked)
+     .ac-figure masked group whose lower part fades into the page
+       .ac-glow   copy of the cut-out; only its blurred shadow shows
+       .ac-line   copy of the cut-out; only its 1.5px outline shows
+       .ac-photo  the photo itself
+   The glow and outline are filtered once and then only ever animate
+   opacity / clip-path, so nothing re-blurs per frame.
+
+   Entrance (js/hero-intro.js): the hero stays hidden until the
+   headline font and the photo are ready, then .is-in fades him in,
+   then the headline, then the devices. .is-done is set afterwards
+   so the entrance can never replay. Without JS, or with reduced
+   motion, none of this applies and everything is simply visible. */
+
+.about-hero {
+  --ac-glow: #38bdf8;
+  --ac-w: 420px;
+}
+.about-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.about-cutout {
+  --ac-pad: 3rem; /* room around the photo so the glow is not clipped by the mask */
+  position: relative;
+  width: 100%;
+  max-width: var(--ac-w);
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+  pointer-events: none;
+  user-select: none;
+}
+.ac-halo {
+  position: absolute;
+  left: 46%;
+  top: 40%;
+  width: 112%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(from var(--ac-glow) l c h / 0.26), transparent);
+  opacity: 0.85;
+}
+.ac-figure {
+  position: absolute;
+  inset: calc(var(--ac-pad) * -1) calc(var(--ac-pad) * -1) 0;
+  --ac-fade: linear-gradient(
+    to bottom,
+    #000 calc(var(--ac-pad) + (100% - var(--ac-pad)) * 0.58),
+    transparent calc(var(--ac-pad) + (100% - var(--ac-pad)) * 0.94)
+  );
+  -webkit-mask-image: var(--ac-fade);
+  mask-image: var(--ac-fade);
+}
+.ac-figure img {
+  position: absolute;
+  top: var(--ac-pad);
+  left: var(--ac-pad);
+  width: calc(100% - var(--ac-pad) * 2);
+  height: auto;
+  display: block;
+}
+.ac-glow {
+  filter: drop-shadow(0 0 22px oklch(from var(--ac-glow) l c h / 0.8));
+  opacity: 0.66;
+}
+.ac-line {
+  filter:
+    drop-shadow(1.5px 0 0 var(--color-primary))
+    drop-shadow(-1.5px 0 0 var(--color-primary))
+    drop-shadow(0 -1.5px 0 var(--color-primary))
+    drop-shadow(0 1.5px 0 var(--color-primary));
+}
+
+@media (max-width: 860px) {
+  /* Phone: him on top, the headline over the faded lower part of
+     the photo, devices right under the headline. */
+  .about-hero {
+    --ac-w: min(100vw - 2 * clamp(var(--space-5), 5vw, var(--space-12)), 22.5rem);
+    gap: 0;
+  }
+  .about-cutout {
+    order: -1;
+    justify-self: start;
+    width: var(--ac-w);
+    margin-top: calc(var(--space-6) * -1);
+    margin-bottom: calc(var(--ac-w) * -0.33);
+  }
+  .page-hero--about .about-hero h1 {
+    text-shadow: 0 0 1.5rem var(--color-bg), 0 0 0.5rem var(--color-bg);
+  }
+  .about-hero .device-art { margin-top: var(--space-6); }
+}
+
+@keyframes ah-hold {
+  from, to { opacity: 0; }
+}
+@keyframes ah-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes ah-fade {
+  from { opacity: 0; }
+}
+@keyframes ah-halo {
+  from { opacity: 0; scale: 0.86; }
+}
+@keyframes ah-trace {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes ah-pulse-glow {
+  0%, 100% { opacity: 0.66; }
+  22%      { opacity: 1; }
+}
+@keyframes ah-pulse-halo {
+  0%, 100% { opacity: 0.85; scale: 1; }
+  22%      { opacity: 1; scale: 1.07; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waiting for the font + photo. ah-hold is also the failsafe: if
+     the script never runs, everything simply appears after 3s. */
+  html.js .about-hero:not(.is-in) [data-intro],
+  html.js .about-hero:not(.is-in) .ac-halo {
+    animation: ah-hold 3s linear backwards;
+  }
+
+  /* Entrance: him -> outline traces on -> headline -> devices (~1.2s). */
+  html.js .about-hero.is-in:not(.is-done) [data-intro] {
+    animation: ah-rise 700ms var(--ease-out) backwards;
+  }
+  html.js .about-hero.is-in:not(.is-done) [data-intro="headline"] { animation-delay: 220ms; }
+  html.js .about-hero.is-in:not(.is-done) [data-intro="devices"] { animation-delay: 420ms; }
+  html.js .about-hero.is-in:not(.is-done) .ac-halo {
+    animation: ah-halo 1000ms var(--ease-out) 80ms backwards;
+  }
+  html.js .about-hero.is-in:not(.is-done) .ac-glow {
+    animation: ah-fade 800ms ease-out 300ms backwards;
+  }
+  html.js .about-hero.is-in:not(.is-done) .ac-line {
+    animation: ah-trace 850ms cubic-bezier(0.45, 0, 0.2, 1) 200ms backwards;
+  }
+
+  /* Glow pulse: when the devices' check badge lands, his glow
+     brightens and eases back. Opacity/scale only. */
+  .about-hero.is-done:has(.device-art.is-checked:not(.is-paused)) .ac-glow {
+    animation: ah-pulse-glow 1500ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .about-hero.is-done:has(.device-art.is-checked:not(.is-paused)) .ac-halo {
+    animation: ah-pulse-halo 1500ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+}

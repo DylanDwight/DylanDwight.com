@@ -39,6 +39,9 @@
 <!-- Brand type: Inter Tight (headlines) + Inter (body and labels). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+<!-- About hero portrait: fetched early so the entrance can start without a wait. -->
+<link rel="preload" as="image" type="image/webp" href="/assets/img/about/portrait-cutout.webp" imagesrcset="/assets/img/about/portrait-cutout-480.webp 480w, /assets/img/about/portrait-cutout-720.webp 720w, /assets/img/about/portrait-cutout.webp 960w" imagesizes="(max-width: 860px) min(calc(100vw - 2.5rem), 360px), 420px" fetchpriority="high" />
+
 <link rel="stylesheet" href="/css/tokens.css" />
 <link rel="stylesheet" href="/css/base.css" />
 <link rel="stylesheet" href="/css/components.css" />
@@ -149,10 +152,10 @@
   <section class="page-hero page-hero--about" aria-labelledby="page-heading">
     <div class="grid-texture" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="about-grid">
-        <div>
-          <h1 id="page-heading">Websites that work.</h1>
-          <div class="device-art" aria-hidden="true" data-device-art>
+      <div class="about-grid about-hero" data-hero-intro>
+        <div class="about-hero-copy">
+          <h1 id="page-heading" data-intro="headline">Websites that work.</h1>
+          <div class="device-art" aria-hidden="true" data-device-art data-intro="devices">
             <div class="device-art-stage">
               <div class="da-laptop">
                 <div class="da-screen">
@@ -179,13 +182,15 @@
             </div>
           </div>
         </div>
-        <div class="corner-panel about-portrait">
-          <span class="portrait-media">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/about/portrait-480.webp 480w, /assets/img/about/portrait.webp 960w" sizes="(max-width: 900px) 80vw, 400px">
-              <img src="/assets/img/about/portrait.jpg" srcset="/assets/img/about/portrait-480.jpg 480w, /assets/img/about/portrait.jpg 960w" sizes="(max-width: 900px) 80vw, 400px" width="960" height="1200" alt="Dylan Dwight, portrait." decoding="async">
-            </picture>
-          </span>
+        <!-- Cut-out portrait: the photo plus two decorative copies of it that carry
+             the blue glow and the traced outline (same file, so one download). -->
+        <div class="about-cutout">
+          <span class="ac-halo" aria-hidden="true"></span>
+          <div class="ac-figure" data-intro="portrait">
+            <img class="ac-glow" src="/assets/img/about/portrait-cutout.webp" srcset="/assets/img/about/portrait-cutout-480.webp 480w, /assets/img/about/portrait-cutout-720.webp 720w, /assets/img/about/portrait-cutout.webp 960w" sizes="(max-width: 860px) min(calc(100vw - 2.5rem), 360px), 420px" width="960" height="1200" alt="" aria-hidden="true" decoding="async">
+            <img class="ac-line" src="/assets/img/about/portrait-cutout.webp" srcset="/assets/img/about/portrait-cutout-480.webp 480w, /assets/img/about/portrait-cutout-720.webp 720w, /assets/img/about/portrait-cutout.webp 960w" sizes="(max-width: 860px) min(calc(100vw - 2.5rem), 360px), 420px" width="960" height="1200" alt="" aria-hidden="true" decoding="async">
+            <img class="ac-photo" src="/assets/img/about/portrait-cutout.webp" srcset="/assets/img/about/portrait-cutout-480.webp 480w, /assets/img/about/portrait-cutout-720.webp 720w, /assets/img/about/portrait-cutout.webp 960w" sizes="(max-width: 860px) min(calc(100vw - 2.5rem), 360px), 420px" width="960" height="1200" alt="Dylan Dwight, portrait." decoding="async" fetchpriority="high">
+          </div>
         </div>
       </div>
     </div>
