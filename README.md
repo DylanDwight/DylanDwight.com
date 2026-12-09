@@ -21,7 +21,6 @@ services/index.html     Services
 about/index.html        About (hero photo + device graphic, ideology, background, training)
 work/index.html         Work index (Sand Dollar, Shoreline Electric, Studio 54X; résumé link under the projects)
 work/sand-dollar/index.html      Sand Dollar case study (HTML)
-work/sand-dollar-case-study.pdf   Sand Dollar case study PDF (kept, but no longer linked from the site)
 work/shoreline-electric/index.html   Shoreline Electric case study (HTML)
 resume/dylan-dwight-resume.pdf   Résumé (linked from the phone menu and the bottom of the Work page)
 contact/index.html      Contact / project inquiry
@@ -80,7 +79,7 @@ Then open http://localhost:8000. (Directory URLs such as `/services/` resolve to
 
 ## Deployment
 
-Hosted on Vercel, connected to this repository. Pull requests get preview deployments; `main` is production. `.vercelignore` keeps `scripts/` and this README off the live site.
+Hosted on Vercel, connected to this repository. Pull requests get preview deployments; `main` is production. `.vercelignore` keeps `scripts/` and this README off the live site. `vercel.json` redirects the retired Sand Dollar PDF URL to the HTML case study.
 
 ## Tech
 
