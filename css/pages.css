@@ -2111,3 +2111,299 @@ html.intro-go .hero-actions .btn-primary {
 /* ---------- About page hero: headline only, tighter bottom ---------- */
 .page-hero--about { padding-bottom: clamp(var(--space-6), 3vw, var(--space-10)); }
 .page-hero--about h1 { font-size: var(--text-3xl); line-height: 1.04; margin-top: 0; }
+
+/* ---------- About hero: device graphic ----------
+   Decorative CSS-3D phone + laptop under the About headline.
+   Everything is sized in em off .device-art's font-size, so the
+   whole graphic scales as one piece. Only transform and opacity
+   animate. js/device-art.js steps the classes:
+     .is-filled  -> screens fill in (skeleton bars, then the button)
+     .is-checked -> the check badge lands on the laptop corner
+     .is-bubble  -> the speech bubble pops, then leaves
+     .is-paused  -> off-screen / hidden tab: idle float stops
+   Without JS, or with reduced motion, it rests in the calm final
+   state: screens filled, check shown, no bubble, no motion. */
+
+.device-art {
+  --da-line: oklch(from var(--color-primary) l c h / 0.7);
+  --da-glow: #38bdf8;
+  --da-ice: #e0f7ff;
+  font-size: clamp(8.5px, 2.6vw, 13px);
+  height: 23em;
+  margin-top: var(--space-8);
+  pointer-events: none;
+  user-select: none;
+}
+.device-art-stage {
+  position: relative;
+  width: 30em;
+  max-width: 100%;
+  height: 100%;
+  perspective: 90em;
+  perspective-origin: 50% 40%;
+}
+.device-art i { display: block; }
+
+/* Devices */
+.da-laptop,
+.da-phone {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.da-laptop {
+  left: 9.6em;
+  top: 2.6em;
+  width: 18.6em;
+  height: 12.2em;
+  transform: rotateX(12deg) rotateY(-22deg);
+  animation: da-laptop-float 9s ease-in-out infinite alternate;
+}
+.da-phone {
+  left: 1.2em;
+  top: 4.6em;
+  width: 7.6em;
+  height: 15em;
+  transform: rotateX(7deg) rotateY(20deg);
+  animation: da-phone-float 7s ease-in-out -2s infinite alternate;
+}
+.da-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8em;
+  padding: 1em;
+  border: 0.2em solid var(--da-line);
+  border-radius: 0.9em;
+  background: linear-gradient(var(--color-surface), var(--color-bg));
+  box-shadow: 0 2.6em 5em -1.4em oklch(from var(--da-glow) l c h / 0.36);
+  transform-style: preserve-3d;
+}
+.da-phone .da-screen {
+  padding: 1.7em 0.8em 0.8em;
+  border-color: var(--color-primary);
+  border-radius: 1.5em;
+  background: var(--color-surface);
+  box-shadow: 0 1.8em 3.6em -1em oklch(from var(--da-glow) l c h / 0.46);
+}
+/* Phone speaker slot */
+.da-phone .da-screen::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 50%;
+  width: 1.8em;
+  height: 0.3em;
+  margin-left: -0.9em;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+/* Laptop keyboard deck: hinged on the lid's bottom edge, lying toward the viewer */
+.da-deck {
+  position: absolute;
+  top: 100%;
+  left: -1.3em;
+  right: -1.3em;
+  height: 7.4em;
+  border: 0.2em solid var(--da-line);
+  border-radius: 0.3em 0.3em 1em 1em;
+  background: linear-gradient(var(--color-surface-2), var(--color-surface));
+  transform-origin: 50% 0;
+  transform: rotateX(62deg);
+}
+.da-deck::before,
+.da-deck::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  border-radius: 0.25em;
+}
+.da-deck::before { /* keyboard */
+  top: 0.7em;
+  width: 84%;
+  height: 3em;
+  margin-left: -42%;
+  background: repeating-linear-gradient(90deg, var(--color-border) 0 0.9em, transparent 0.9em 1.25em);
+  opacity: 0.8;
+}
+.da-deck::after { /* trackpad */
+  bottom: 0.6em;
+  width: 26%;
+  height: 2em;
+  margin-left: -13%;
+  border: 0.15em solid var(--color-border);
+}
+
+/* Screen contents */
+.da-dots {
+  display: flex;
+  gap: 0.4em;
+  margin-bottom: 0.1em;
+}
+.da-dots i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+.da-bar,
+.da-btn {
+  display: block;
+  flex: none;
+  opacity: 0;
+  transform: scaleX(0.25);
+  transform-origin: 0 50%;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.da-bar {
+  width: var(--w, 100%);
+  height: 0.9em;
+  border-radius: 0.35em;
+  background: var(--color-border);
+}
+.da-bar--block {
+  height: 3.4em;
+  border-radius: 0.5em;
+  background: var(--color-surface-offset);
+}
+.da-btn {
+  position: relative;
+  width: 6.4em;
+  height: 1.7em;
+  margin-top: 0.3em;
+  border-radius: 0.55em;
+  background: var(--color-primary);
+  transform: translateZ(0) scale(0.6);
+  transform-origin: 50% 50%;
+}
+.da-phone .da-btn {
+  width: 100%;
+  height: 1.6em;
+}
+.da-btn::after { /* glow halo, pulsed with opacity only */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 1.6em 0.15em oklch(from var(--da-glow) l c h / 0.85), 0 0 0.3em var(--da-ice);
+  opacity: 0.55;
+  animation: da-glow 2.8s ease-in-out infinite alternate;
+}
+.device-art.is-filled .da-bar,
+.device-art.is-filled .da-btn {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms ease, transform 520ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 170ms);
+}
+.device-art.is-filled .da-btn {
+  transform: translateZ(0.7em);
+  transition: opacity 300ms ease, transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 170ms + 250ms);
+}
+
+/* Check badge: lands on the laptop's top-right corner */
+.da-check {
+  position: absolute;
+  top: -1.9em;
+  right: -1.9em;
+  display: grid;
+  place-items: center;
+  width: 4.2em;
+  height: 4.2em;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: 0 0 2.4em oklch(from var(--da-glow) l c h / 0.6);
+  opacity: 0;
+  transform: translateZ(7em) translateY(-1.6em) scale(0.4);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.da-check svg {
+  width: 2.3em;
+  height: 2.3em;
+}
+.da-check::after { /* one-shot ring ping on landing */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.15em solid var(--da-ice);
+  opacity: 0;
+}
+.device-art.is-checked .da-check {
+  opacity: 1;
+  transform: translateZ(2.4em);
+  transition: opacity 160ms ease, transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.device-art.is-checked .da-check::after {
+  animation: da-ping 700ms 260ms ease-out both;
+}
+
+/* Speech bubble: pops in, holds about a second, leaves fast */
+.da-bubble {
+  position: absolute;
+  left: 9.4em;
+  bottom: 0;
+  padding: 0.55em 0.95em;
+  border-radius: 1em 1em 1em 0.25em;
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: 0 0.5em 1.1em -0.4em oklch(from var(--da-glow) l c h / 0.5);
+  opacity: 0;
+  transform: translateY(0.5em) scale(0.6) rotate(-3deg);
+  transform-origin: 0 100%;
+  transition: opacity 150ms ease-in, transform 170ms ease-in;
+}
+.device-art.is-bubble .da-bubble {
+  opacity: 1;
+  transform: none;
+  transition: opacity 140ms ease-out, transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.device-art.is-paused .da-laptop,
+.device-art.is-paused .da-phone,
+.device-art.is-paused .da-btn::after {
+  animation-play-state: paused;
+}
+
+@keyframes da-laptop-float {
+  from { transform: translateY(0.3em) rotateX(13deg) rotateY(-29deg); }
+  to   { transform: translateY(-0.5em) rotateX(10deg) rotateY(-15deg); }
+}
+@keyframes da-phone-float {
+  from { transform: translateY(-0.4em) rotateX(8deg) rotateY(27deg); }
+  to   { transform: translateY(0.4em) rotateX(5deg) rotateY(12deg); }
+}
+@keyframes da-glow {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+@keyframes da-ping {
+  from { opacity: 0.9; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.9); }
+}
+
+/* Calm final state: no JS, or reduced motion */
+html:not(.js) .da-bar,
+html:not(.js) .da-btn { opacity: 1; transform: none; }
+html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
+
+@media (prefers-reduced-motion: reduce) {
+  .da-laptop,
+  .da-phone,
+  .da-btn::after,
+  .device-art .da-check::after { animation: none !important; }
+  .device-art .da-bar,
+  .device-art .da-btn { opacity: 1; transform: none; transition: none; }
+  .device-art .da-check { opacity: 1; transform: translateZ(2.4em); transition: none; }
+  .device-art .da-bubble { opacity: 0; transition: none; }
+}
