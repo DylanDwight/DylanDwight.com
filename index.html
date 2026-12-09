@@ -31,8 +31,15 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="manifest" href="/site.webmanifest" />
 
-<!-- Marks JS as available before first paint (progressive-enhancement styles key off html.js). -->
-<script>document.documentElement.classList.add('js');</script>
+<!-- Marks JS as available before first paint (progressive-enhancement styles key off html.js).
+     Also arms the landing intro (styles: "Home: landing intro" in pages.css). It is skipped
+     under reduced motion, for links to a section (/#work), and for tabs opened in the background. -->
+<script>
+(function (d) {
+  d.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !document.hidden) d.classList.add('intro');
+})(document.documentElement);
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -177,6 +184,95 @@
       </div>
     </div>
   </section>
+
+  <!-- Landing intro. Runs before first paint, so the headline never flashes.
+       It only adds temporary, decorative markup (word masks, selection frame,
+       cursor) and puts the headline back exactly as written when it is done. -->
+  <script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('intro')) return;
+    var h1 = document.getElementById('hero-heading');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (h1 && original != null) {
+        h1.innerHTML = original;
+        h1.removeAttribute('aria-label');
+      }
+      root.classList.remove('intro', 'intro-go');
+    }
+    var original = null;
+    try {
+      original = h1.innerHTML;
+      var label = h1.textContent;
+
+      // Headline words, each in its own mask. Screen readers get the plain sentence.
+      var words = label.trim().split(/\s+/);
+      h1.textContent = '';
+      h1.setAttribute('aria-label', label);
+      words.forEach(function (word, i) {
+        var mask = document.createElement('span');
+        mask.className = 'intro-w';
+        mask.setAttribute('aria-hidden', 'true');
+        var inner = document.createElement('span');
+        inner.style.setProperty('--i', i);
+        inner.textContent = word;
+        mask.appendChild(inner);
+        if (i) h1.appendChild(document.createTextNode(' '));
+        h1.appendChild(mask);
+      });
+
+      // Selection frame, live size readout and cursor.
+      var ui = document.createElement('span');
+      ui.className = 'intro-ui';
+      ui.setAttribute('aria-hidden', 'true');
+      ui.innerHTML =
+        '<span class="intro-frame"><i></i><i></i><i></i><i></i><span class="intro-size"></span></span>' +
+        '<span class="intro-track"><span class="intro-cursor">' +
+        '<svg viewBox="0 0 20 20"><path d="M3 2l5 14.5 2.6-5.9 5.9-2.6z"/></svg><b>Dylan</b></span></span>';
+      h1.appendChild(ui);
+      var frame = ui.firstChild;
+      var size = frame.lastChild;
+
+      var go = function () {
+        if (done || root.classList.contains('intro-go')) return;
+        // Where the cursor ends up: on the primary button, placed so its name
+        // tag (right of the cursor on desktop, left of it on phones) stays on the button.
+        var btn = document.querySelector('.hero-actions .btn-primary');
+        if (btn) {
+          var u = ui.getBoundingClientRect();
+          var b = btn.getBoundingClientRect();
+          var across = window.innerWidth <= 720 ? 0.64 : 0.45;
+          ui.style.setProperty('--intro-cx', Math.round(b.left + b.width * across - u.right) + 'px');
+          ui.style.setProperty('--intro-cy', Math.round(b.top + b.height * 0.55 - u.bottom) + 'px');
+        }
+        root.classList.add('intro-go');
+        // The readout counts up with the frame while it is being dragged out.
+        var start = performance.now();
+        (function tick(now) {
+          if (done) return;
+          size.textContent = frame.offsetWidth + ' \u00d7 ' + frame.offsetHeight;
+          if (now - start < 1000) requestAnimationFrame(tick);
+        })(start);
+        setTimeout(finish, 2700);
+      };
+
+      // Start when the headline font is in (so the words don't reflow mid-rise),
+      // but never wait longer than 300ms for it.
+      var timer = setTimeout(go, 300);
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('700 1em "Inter Tight"').then(function () {
+          clearTimeout(timer);
+          go();
+        }, function () {});
+      }
+    } catch (e) {
+      finish();
+    }
+  })();
+  </script>
 
   <!-- ============ SELECTED WORK ============ -->
   <section class="section" id="work" aria-labelledby="work-heading">
