@@ -5,7 +5,7 @@
 // ============================================================
 
 import { initNav } from './nav.js';
-import { initReveal } from './reveal.js';
+import { initFlow } from './flow.js';
 import { initCaseStudy } from './case-study.js';
 import { initContactForm } from './contact-form.js';
 import { initDeviceArt } from './device-art.js';
@@ -13,7 +13,7 @@ import { initHeroIntro } from './hero-intro.js';
 import { initRise } from './about-rise.js';
 
 initNav();
-initReveal();
+initFlow();
 initCaseStudy();
 initContactForm();
 initRise();

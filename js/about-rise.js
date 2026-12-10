@@ -8,8 +8,34 @@
 // prefers-reduced-motion the words simply show, fully lit.
 // ============================================================
 
+// Wraps every word of el in a mask (.rise-w) holding the word itself.
+// Shared with flow.js, which uses it for section titles.
+export function wrapWords(el) {
+  let i = 0;
+  const wrap = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType !== Node.TEXT_NODE) { wrap(child); return; }
+      const frag = document.createDocumentFragment();
+      child.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const mask = document.createElement('span');
+        mask.className = 'rise-w';
+        const word = document.createElement('span');
+        word.style.setProperty('--i', i++);
+        word.textContent = part;
+        mask.appendChild(word);
+        frag.appendChild(mask);
+      });
+      child.replaceWith(frag);
+    });
+  };
+  wrap(el);
+}
+
 export function initRise() {
-  const els = document.querySelectorAll('[data-rise]');
+  // Section titles ([data-rise="title"]) belong to flow.js
+  const els = document.querySelectorAll('[data-rise]:not([data-rise="title"])');
   if (!els.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-lit'));
@@ -17,26 +43,7 @@ export function initRise() {
   }
 
   els.forEach((el) => {
-    let i = 0;
-    const wrap = (node) => {
-      [...node.childNodes].forEach((child) => {
-        if (child.nodeType !== Node.TEXT_NODE) { wrap(child); return; }
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          const mask = document.createElement('span');
-          mask.className = 'rise-w';
-          const word = document.createElement('span');
-          word.style.setProperty('--i', i++);
-          word.textContent = part;
-          mask.appendChild(word);
-          frag.appendChild(mask);
-        });
-        child.replaceWith(frag);
-      });
-    };
-    wrap(el);
+    wrapWords(el);
     el.classList.add('rise-armed');
   });
 

@@ -42,7 +42,10 @@ js/
   case-study.js         Case study reading progress bar and table-of-contents scroll-spy
   contact-form.js       Contact page inquiry form: inline validation, background submit to a Google Sheet,
                         unsent answers saved in localStorage for 24 hours
-  reveal.js             Scroll reveal (disabled under reduced motion; no-JS safe)
+  flow.js               Scroll flow: blocks fade up one after another, section titles rise word by word,
+                        the Home About photo and featured screenshot drift, the blue contact band slides up
+                        (off under reduced motion; no-JS safe; styles under "Flow" in components.css)
+  about-rise.js         Home About statement: word rise and scroll-linked highlight (shares its word wrapper with flow.js)
   hero-intro.js         About hero: entrance, B&W-to-color photo, phone CTA bubble, desktop arrow to the nav button
   device-art.js         About hero: phone + laptop graphic loop ("and look amazing.")
 
@@ -61,6 +64,7 @@ Paths are root-relative (`/css/...`, `/js/...`) so nested pages resolve correctl
 ## Conventions
 
 - An inline script in `<head>` adds `html.js` before first paint; progressive-enhancement styles key off it.
+- Scroll flow: add `data-reveal` to a block, `data-reveal-group` to a list or grid whose children should come in one after another, and `data-rise="title"` to a section heading. Page-to-page cross-fades use CSS view transitions (the `@view-transition` rule in the same "Flow" block). To remove all of it, delete that CSS block and the `initFlow()` call in `js/app.js`.
 - Landing intro (home page only): a two-second entrance that plays once per page load. Styles are under "Home: landing intro" in `css/pages.css`; the two small inline scripts in `index.html` (one in `<head>`, one right after the hero) switch it on and clean up after it. It never runs under `prefers-reduced-motion`, without JavaScript, or for links to a section such as `/#work`. To remove it, delete those two scripts (keep the `js` class line) and that CSS block.
 - Text colors: `--color-text-subtle` is the quietest color allowed for words (WCAG AA). `--color-text-faint` is for decorative rules only.
 - Icons are inlined SVGs; edit the source in `assets/icons/` and update the inline copies.

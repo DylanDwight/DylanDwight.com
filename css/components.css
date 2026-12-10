@@ -524,9 +524,11 @@ h3 {
   padding-block: clamp(var(--space-12), 6vw, var(--space-20)) var(--space-8);
   background: var(--color-surface-2);
 }
+/* Brand on the left, social icons on the right. (The header already
+   lists the pages, so the footer does not repeat them.) */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1fr auto;
   gap: var(--space-10);
   margin-bottom: var(--space-12);
 }
@@ -973,27 +975,122 @@ h3 {
   border-top: none;
 }
 
-/* ---------- Reveal (progressive enhancement) ----------
-   Only hides content when JS is running (html.js) and the user
-   has not asked for reduced motion. Without JS everything is
-   visible immediately. */
+/* ---------- Flow: scroll motion (progressive enhancement) ----------
+   One motion language for every page (js/flow.js):
+   - [data-reveal] and the children of [data-reveal-group] fade up
+     as they enter the screen, one after another
+   - [data-rise="title"] headings rise word by word
+   - the home About photo and the featured screenshot drift a few
+     pixels slower than the page
+   - the blue contact band slides up into place
+   Nothing is hidden without JS (html.js) or when the visitor asks
+   for reduced motion. If the script never loads, everything shows
+   after a few seconds anyway. */
 
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.6s var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not(.is-visible),
+  html.js [data-reveal-group] > :not([data-rise], .is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  html.js .flow-move {
+    transition:
+      opacity 0.7s var(--ease-out) var(--flow-delay, 0ms),
+      transform 0.7s var(--ease-out) var(--flow-delay, 0ms);
+  }
+  /* The line under a section title follows the title in */
+  html.js .section-intro .lede.flow-move,
+  html.js .service-block-fit.flow-move {
+    transition-delay: calc(var(--flow-delay, 0ms) + 140ms);
+  }
+
+  /* Safety net: the script did not run, so show everything */
+  html.js:not(.flow-ready) [data-reveal],
+  html.js:not(.flow-ready) [data-reveal-group] > * {
+    animation: flow-failsafe 1ms 4s forwards;
+  }
+
+  /* Section titles: each word slides up out of its own mask */
+  .rise-armed[data-rise='title'] .rise-w > span {
+    transition-delay: calc(var(--flow-delay, 0ms) + var(--i) * 28ms);
+  }
+  .rise-armed.is-settled .rise-w {
+    overflow: visible;
+  }
+  .rise-armed.is-settled .rise-w > span {
+    transition: none;
+    transform: none;
+  }
+
+  /* Screenshots ease back into their frame as their card arrives */
+  html.js .flow-move .work-shot {
+    animation: flow-settle 1.1s var(--ease-out) var(--flow-delay, 0ms) backwards;
+  }
+
+  /* Process line draws across as the steps arrive */
+  html.js .process-steps[data-reveal-group]::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.2s var(--ease-out);
+  }
+  html.js .process-steps[data-reveal-group].is-live::before {
+    transform: none;
+  }
+
+  /* Drift: --drift runs from 1 (entering at the bottom of the screen)
+     through 0 (middle of the screen) to -1 (leaving at the top) */
+  @media (min-width: 861px) {
+    .work-card--featured .work-shot-frame {
+      transform: translateY(calc(var(--drift, 0) * -10px));
+    }
+  }
+
+  /* Contact band: slides up over the page like a sheet, then sits
+     flush. --band runs from 1 (still below the screen) to 0 (in place). */
+  section[aria-labelledby='cta-heading'][data-band-moving] {
+    --band-rise: clamp(2.5rem, 6vw, 5.5rem);
+    clip-path: inset(
+      calc(var(--band, 0) * var(--band-rise)) 0 0 0 round calc(var(--band, 0) * 2rem) calc(var(--band, 0) * 2rem) 0 0
+    );
+  }
+
+  /* Page to page: a short cross-fade with the header held in place,
+     so moving around the site feels like one continuous page.
+     Browsers without view transitions simply load the page. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease;
+  }
+  .header {
+    view-transition-name: site-header;
+  }
+  /* With the phone menu open the header is underneath it; let it fade with the page */
+  body.is-locked .header {
+    view-transition-name: none;
+  }
 }
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal] {
+
+@keyframes flow-failsafe {
+  to {
     opacity: 1;
     transform: none;
-    transition: none;
+  }
+}
+@keyframes flow-settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+
+@media print {
+  html.js [data-reveal],
+  html.js [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -1014,12 +1111,6 @@ html.js [data-reveal].is-visible {
 @media (max-width: 860px) {
   .work-card--featured {
     grid-template-columns: 1fr;
-  }
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-grid > :first-child {
-    grid-column: span 2;
   }
 }
 
@@ -1255,10 +1346,3 @@ html.js [data-reveal].is-visible {
 }
 .footer-note { color: var(--color-text-subtle); }
 
-/* Phones: the menu already lists the pages, so the footer skips them
-   and keeps just the brand line and the social icons. */
-@media (max-width: 720px) {
-  .footer nav[aria-label="Footer"] {
-    display: none;
-  }
-}
