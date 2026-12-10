@@ -47,7 +47,7 @@ js/
                         (off under reduced motion; no-JS safe; styles under "Flow" in components.css)
   about-rise.js         Home About statement: word rise and scroll-linked highlight (shares its word wrapper with flow.js)
   hero-intro.js         About hero: entrance, B&W-to-color photo, phone CTA bubble, desktop arrow to the nav button
-  device-art.js         About hero: phone + laptop graphic loop ("and look amazing.")
+  device-art.js         About hero: phone + laptop graphic, plays once ("and look amazing.")
 
 assets/
   favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png

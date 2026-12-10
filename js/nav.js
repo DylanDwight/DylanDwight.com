@@ -41,7 +41,9 @@ export function initNav() {
     document.body.classList.remove('is-locked');
     document.removeEventListener('keydown', onKeydown);
     if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
+      // preventScroll: focusing the toggle in the sticky header otherwise
+      // pulls the page up by the scroll padding each time the menu closes.
+      lastFocused.focus({ preventScroll: true });
     }
   }
 
