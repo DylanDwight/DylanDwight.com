@@ -2719,6 +2719,9 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-divider);
 }
+/* Work: no hairline above the résumé link; without the line the extra
+   top padding read as a double gap, so it goes too (64px -> 40px). */
+.work-resume { border-top: 0; padding-top: 0; }
 
 /* ============================================================
    Brand palette (Dec 2026): one loud blue + soft gray
@@ -2949,6 +2952,23 @@ section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; 
 /* .section.about-home: .about-home alone loses to `.section + .section`
    (components.css), which left a hairline above the About photo */
 #work, #services, .section.about-home { border-top: 0; }
+/* About: no hairlines between Ideology / Background / Training. The
+   section.section[...] selector (0,2,1) beats `.section + .section`. */
+section.section[aria-labelledby="ideology-heading"],
+section.section[aria-labelledby="background-heading"],
+section.section[aria-labelledby="training-heading"] { border-top: 0; }
+/* Services: same, no hairlines above Approach / Process / What to expect.
+   .section is kept in the selector so the case-study #approach
+   (.cs-section) keeps its own divider. */
+.section#approach, .section#process, .section#expect { border-top: 0; }
+/* With the lines gone, two full section paddings in a row read as a
+   hole. Same trim as Home (#work + #services): one padding between. */
+section.section[aria-labelledby="background-heading"],
+section.section[aria-labelledby="training-heading"],
+.section#process, .section#expect { padding-top: 0; }
+/* The service rows above Approach end with a smaller (tight) padding,
+   so Approach keeps the difference and every gap on the page matches. */
+.section#approach { padding-top: calc(clamp(var(--space-16), 9vw, var(--space-32)) - clamp(var(--space-10), 6vw, var(--space-20))); }
 /* Same flow rule for the line under the hero (inner-page heroes have none) */
 .hero { border-bottom: 0; }
 .work-more { margin-top: var(--space-8); }
@@ -2972,4 +2992,9 @@ section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; 
 .inquiry-form input[type='tel']:hover,
 .inquiry-form select:hover,
 .inquiry-form textarea:hover { border-color: var(--color-text-subtle); }
+/* Contact: no 1px outline around the form card itself; the card's gray
+   fill (#202126) on the page (#0a0a0c) already sets it apart. Transparent
+   rather than 0 so the size and the blue corner marks stay where they were.
+   Field borders and focus rings are unchanged. */
+.cta-panel.inquiry-panel { border-color: transparent; }
 
