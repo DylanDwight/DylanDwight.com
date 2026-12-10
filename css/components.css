@@ -241,8 +241,10 @@ h3 {
 }
 /* CTA ring: the header "Start a project" button and the primary button in
    the bottom-of-page contact panel. A hairline ring sits 4px outside the
-   button with a soft steady halo, and a brighter arc travels slowly around
-   it. Reduced motion keeps the ring and halo, without the moving arc. */
+   button with a soft steady halo. A brighter arc travels around it once
+   when the button first shows, then fades out and rests; it travels again
+   while the button is hovered or focused. Nothing loops on its own (WCAG
+   2.2.2). Reduced motion keeps the ring and halo, without the arc. */
 @property --cta-angle {
   syntax: '<angle>';
   inherits: false;
@@ -284,7 +286,21 @@ h3 {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: cta-orbit 4.5s linear infinite;
+  /* At rest the arc is hidden. Two animations share the angle: the lap
+     that plays once (it also fades the arc in and out), and an endless
+     orbit that stays paused until hover or focus. */
+  opacity: 0;
+  transition: opacity 400ms ease;
+  animation:
+    cta-orbit 4.5s linear infinite paused,
+    cta-lap 4.5s linear 300ms 1 backwards;
+}
+.btn-nav-cta:hover::before,
+.btn-nav-cta:focus-visible::before,
+.cta-panel .btn-primary:not(.btn-submit):hover::before,
+.cta-panel .btn-primary:not(.btn-submit):focus-visible::before {
+  opacity: 1;
+  animation-play-state: running, running;
 }
 /* Ring CTAs don't press in or underline. On hover they cast a drop
    shadow and the label turns bold (monospace, so the width doesn't shift). */
@@ -302,6 +318,11 @@ h3 {
     --cta-angle: 360deg;
   }
 }
+@keyframes cta-lap {
+  0% { --cta-angle: 0deg; opacity: 0; }
+  8%, 86% { opacity: 1; }
+  100% { --cta-angle: 360deg; opacity: 0; }
+}
 .btn-nav-cta svg {
   width: 13px;
   height: 13px;
@@ -315,6 +336,8 @@ h3 {
   .btn-nav-cta::before,
   .cta-panel .btn-primary:not(.btn-submit)::before {
     animation: none;
+    opacity: 0;
+    transition: none;
   }
 }
 
@@ -1054,6 +1077,12 @@ h3 {
     );
   }
 
+  /* Contact band button: its ring arc waits to take its one lap until
+     the button has arrived on screen. */
+  html.js .cta-panel[data-reveal-group] > :not(.is-visible) .btn-primary:not(.btn-submit)::before {
+    animation-name: cta-orbit, none;
+  }
+
   /* Page to page: a short cross-fade with the header held in place,
      so moving around the site feels like one continuous page.
      Browsers without view transitions simply load the page. */
@@ -1275,7 +1304,9 @@ h3 {
   fill: #e0f7ff;
   r: 4.5px;
   filter: drop-shadow(0 0 3px #67d4ff) drop-shadow(0 0 6px #38bdf8);
-  animation: logo-pulse 2.8s ease-in-out infinite;
+  /* One breath when the page opens, then steady: nothing loops on its
+     own (WCAG 2.2.2). */
+  animation: logo-pulse 2.8s ease-in-out 1;
 }
 .logo-link:hover .logo-mark,
 .logo-link:focus-visible .logo-mark {

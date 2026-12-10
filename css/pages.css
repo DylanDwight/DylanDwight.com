@@ -1830,7 +1830,7 @@ html.intro .header .logo-mark path:nth-of-type(2) {
 html.intro .header .logo-mark .logo-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: logo-pulse 2.8s ease-in-out infinite, intro-node 0.9s var(--ease-out) 0.45s both;
+  animation: logo-pulse 2.8s ease-in-out 1, intro-node 0.9s var(--ease-out) 0.45s both;
 }
 @keyframes intro-node {
   0% { transform: scale(0); }
@@ -2126,7 +2126,10 @@ html.intro-go .hero-actions .btn-primary {
      .is-filled  -> screens fill in (skeleton bars, then the button)
      .is-checked -> the check badge lands on the laptop corner
      .is-bubble  -> the speech bubble pops, then leaves
-     .is-paused  -> off-screen / hidden tab: idle float stops
+     .is-paused  -> sequence finished, off-screen or hidden tab: the
+                    idle float and button glow hold still
+   The sequence plays once per time in view, then everything rests
+   (no endless loop; WCAG 2.2.2).
    Without JS, or with reduced motion, it rests in the calm final
    state: screens filled, check shown, no bubble, no motion. */
 
