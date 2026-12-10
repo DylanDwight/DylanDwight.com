@@ -2,14 +2,19 @@
 // about-rise.js — word rise for [data-rise] text
 // Each word slides up out of its own mask (the same move as the
 // home hero headline) when the element scrolls into view.
-// Progressive enhancement: nothing is hidden until this runs, and
-// it does nothing under prefers-reduced-motion.
+// Words inside .about-statement-quiet start soft gray and light up
+// one by one as the visitor scrolls, ending fully white.
+// Progressive enhancement: nothing is hidden until this runs. Under
+// prefers-reduced-motion the words simply show, fully lit.
 // ============================================================
 
 export function initRise() {
   const els = document.querySelectorAll('[data-rise]');
   if (!els.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-lit'));
+    return;
+  }
 
   els.forEach((el) => {
     let i = 0;
@@ -43,4 +48,25 @@ export function initRise() {
     });
   }, { threshold: 0.35 });
   els.forEach((el) => io.observe(el));
+
+  // Scroll-linked highlight for the quieter words
+  const groups = [...els].map((el) => ({ el, words: [...el.querySelectorAll('.about-statement-quiet .rise-w')] }))
+    .filter((g) => g.words.length);
+  if (!groups.length) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    groups.forEach(({ el, words }) => {
+      const r = el.getBoundingClientRect();
+      // 0 when the statement's top is 85% down the screen, 1 when it reaches 35%
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 }

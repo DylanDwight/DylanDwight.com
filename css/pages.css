@@ -2742,20 +2742,6 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
 }
 .text-link:hover { color: var(--color-primary); }
 
-/* Light soft-gray mats behind project screenshots (Dylan's portrait
-   keeps its original dark frame and corner marks) */
-.work-card--featured .corner-panel {
-  background: var(--color-mat);
-  border-color: transparent;
-  padding: clamp(var(--space-4), 3vw, var(--space-8)) !important;
-}
-.work-card:not(.work-card--featured) > .work-shot-link {
-  display: block;
-  background: var(--color-mat);
-  padding: clamp(var(--space-3), 2vw, var(--space-6));
-  border-radius: var(--radius-md);
-}
-
 /* Contact band: full-width blue with black type. Inside it the accent
    flips to black, so the ring CTA and links stay visible on blue. */
 section[aria-labelledby="cta-heading"] {
@@ -2931,3 +2917,14 @@ section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; 
   transition-delay: calc(var(--i) * 28ms);
 }
 .rise-armed.is-risen .rise-w > span { transform: none; }
+.about-statement-quiet .rise-w { color: #9a9ba1; transition: color 300ms ease; }
+.about-statement-quiet .rise-w.is-lit,
+.is-lit .about-statement-quiet { color: var(--color-text); }
+
+/* Home cleanup: one even rhythm between sections, no hairlines between
+   them (the page reads as one flow), cards without the category row */
+#work, #services { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
+#work + #services { padding-top: 0; }
+#work, #services, .about-home { border-top: 0; }
+.work-more { margin-top: var(--space-8); }
+.work-shot-frame { align-self: center; }
