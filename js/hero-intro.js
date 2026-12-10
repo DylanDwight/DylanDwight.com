@@ -47,7 +47,10 @@ function navArrow(hero) {
     const x1 = f.left + f.width * 0.72 + sx;
     const y1 = f.top + f.height * 0.2 + sy;
     const x2 = b.left + b.width * 0.42 + sx;
-    const y2 = b.bottom + 12 + sy;
+    // The header is sticky at the top, so its on-screen spot is the same at
+    // any scroll; don't add scrollY here, or a page opened partway down
+    // (e.g. /about/#background-heading) aims the arrow down the page.
+    const y2 = b.bottom + 12;
     const c1x = x1 + Math.max(70, (x2 - x1) * 1.2);
     const c1y = y1 + 14;
     const c2x = x2 + 6;
@@ -77,7 +80,7 @@ function navArrow(hero) {
     drawn = true;
     place();
     svg.classList.add('is-drawn');
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.scrollY <= 24) {
       setTimeout(() => btn.classList.add('is-nudged'), 650);
     }
   };
