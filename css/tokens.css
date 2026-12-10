@@ -10,23 +10,26 @@
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
+  /* Surfaces. Brand palette (Dec 2026): one loud blue + soft gray.
+     Cards are soft graphite; --color-mat is the light soft gray that
+     frames photos and screenshots. */
   --color-bg: #0a0a0c;
-  --color-surface: #111114;
-  --color-surface-2: #16161a;
-  --color-surface-offset: #1b1b20;
+  --color-surface: #202126;
+  --color-surface-2: #24252a;
+  --color-surface-offset: #2b2c31;
+  --color-mat: #cfd0d4;
   --color-divider: #212126;
   --color-border: #2c2c33;
 
   /* Text
      --color-text-subtle is the darkest "quiet" text that still passes
-     WCAG AA (6.14:1 on --color-bg, 5.32:1 on offset). Use it for
+     WCAG AA (7.9:1 on --color-bg, 5.6:1 on offset). Use it for
      eyebrows, labels, indexes, tags, captions, and footer text.
      --color-text-faint is decorative only (rules, borders, hairlines).
      Never use it for words. */
   --color-text: #ecedee;
-  --color-text-muted: #96979d;
-  --color-text-subtle: #8e8f95;
+  --color-text-muted: #c4c5ca;  /* soft gray body text */
+  --color-text-subtle: #a3a4aa;
   --color-text-faint: #5a5b62;
   --color-text-inverse: #0a0a0c;
 

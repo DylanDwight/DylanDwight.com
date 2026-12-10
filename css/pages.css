@@ -2712,3 +2712,93 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-divider);
 }
+
+/* ============================================================
+   Brand palette (Dec 2026): one loud blue + soft gray
+   Blue is used big in a few places (headline words, the main
+   button, the contact band) instead of thin lines everywhere.
+   Soft gray carries cards, body text, and the mats behind photos.
+   The grid, glow, corner marks and amber dividers stay while the
+   site is mid-redesign. The home About block (portrait, social
+   tiles) keeps its original look.
+   ============================================================ */
+
+/* Blue headline words */
+.hero h1 .hl { color: var(--color-primary); }
+
+/* Soft graphite cards, no outline */
+.card { border-color: transparent; }
+.tag { color: var(--color-text-muted); }
+.work-card .work-card-result {
+  border-left: 0;
+  border-radius: var(--radius-md);
+}
+
+/* Text links: light text with one solid blue underline */
+.text-link {
+  color: var(--color-text);
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+}
+.text-link:hover { color: var(--color-primary); }
+
+/* Light soft-gray mats behind project screenshots (Dylan's portrait
+   keeps its original dark frame and corner marks) */
+.work-card--featured .corner-panel {
+  background: var(--color-mat);
+  border-color: transparent;
+  padding: clamp(var(--space-4), 3vw, var(--space-8)) !important;
+}
+.work-card:not(.work-card--featured) > .work-shot-link {
+  display: block;
+  background: var(--color-mat);
+  padding: clamp(var(--space-3), 2vw, var(--space-6));
+  border-radius: var(--radius-md);
+}
+
+/* Contact band: full-width blue with black type. Inside it the accent
+   flips to black, so the ring CTA and links stay visible on blue. */
+section[aria-labelledby="cta-heading"] {
+  --color-primary: #0a0a0c;
+  --color-text: #0a0a0c;
+  --color-text-muted: #0a0a0c;
+  --color-text-inverse: #ffffff;
+  --color-divider: rgb(10 10 12 / 0.35);
+  background: #67d4ff;
+  color: var(--color-text);
+  padding-block: clamp(var(--space-16), 9vw, var(--space-32));
+  border-top: 0;
+}
+section[aria-labelledby="cta-heading"] .cta-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+section[aria-labelledby="cta-heading"] .cta-panel .grid-texture {
+  inset: calc(-1 * clamp(var(--space-16), 9vw, var(--space-32))) -50vw;
+  opacity: 0.35;
+}
+section[aria-labelledby="cta-heading"] h2 {
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+section[aria-labelledby="cta-heading"] .lede {
+  font-size: var(--text-lg);
+  opacity: 0.85;
+}
+section[aria-labelledby="cta-heading"] .cta-panel .btn-primary:not(.btn-submit):hover {
+  box-shadow: 0 8px 22px -6px rgb(0 0 0 / 0.45);
+}
+section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; }
+
+/* Footer sits a step below the cards */
+.footer { background: #141518; }
+.about-portrait--home,
+.social-tile { background: #111114; }
+.about-more .text-link {
+  color: var(--color-primary);
+  text-decoration-color: oklch(from var(--color-primary) l c h / 0.35);
+  text-decoration-thickness: 1px;
+}

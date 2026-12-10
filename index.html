@@ -108,6 +108,13 @@
 
 <a href="#main" class="skip-link">Skip to content</a>
 
+  <!-- Construction notice: the site is mid-redesign (remove when the redesign ships) -->
+  <div class="build-banner" role="note">
+    <div class="wrap build-banner-inner">
+      <span class="build-banner-tag">Under redesign</span>
+      <span class="build-banner-text">This site is a work in progress<span class="build-banner-more"> and will keep changing while I rebuild it</span>.</span>
+    </div>
+  </div>
 <!-- ============ HEADER ============ -->
 <header class="header" id="site-header">
   <div class="wrap header-inner">
@@ -174,7 +181,7 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow eyebrow--wrap"><span>Oregon Coast &amp; Remote</span></p>
-        <h1 id="hero-heading">Websites, brands &amp; media for small businesses.</h1>
+        <h1 id="hero-heading">Websites, brands &amp; media for <span class="hl">small businesses.</span></h1>
         <p class="lede">I'm Dylan Dwight, a web &amp; digital designer. I help small businesses get found on Google, look right on phones, and look like one brand everywhere. Every project is scoped and quoted around what you actually need.</p>
         <p class="hero-availability">Available for freelance projects and web &amp; digital designer roles.</p>
         <div class="hero-actions">
@@ -221,6 +228,9 @@
 
       // Headline words, each in its own mask. Screen readers get the plain sentence.
       var words = label.trim().split(/\s+/);
+      // Words inside .hl (the blue part of the headline) keep their colour.
+      var hl = h1.querySelector('.hl');
+      var hlFrom = hl ? words.length - hl.textContent.trim().split(/\s+/).length : words.length;
       h1.textContent = '';
       h1.setAttribute('aria-label', label);
       words.forEach(function (word, i) {
@@ -230,6 +240,7 @@
         var inner = document.createElement('span');
         inner.style.setProperty('--i', i);
         inner.textContent = word;
+        if (i >= hlFrom) inner.className = 'hl';
         mask.appendChild(inner);
         if (i) h1.appendChild(document.createTextNode(' '));
         h1.appendChild(mask);

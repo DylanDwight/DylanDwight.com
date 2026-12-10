@@ -1262,3 +1262,47 @@ html.js [data-reveal].is-visible {
     display: none;
   }
 }
+
+/* ---------- Construction notice (site is mid-redesign) ----------
+   A slim bar above the header with the same caution-tape stripe as
+   .divider-hazard. Remove it (and the markup) when the redesign ships. */
+.build-banner {
+  position: relative;
+  background: #141518;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.build-banner::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-warning) 0px,
+    var(--color-warning) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  opacity: 0.7;
+}
+.build-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding-block: var(--space-2) calc(var(--space-2) + 4px);
+  text-align: center;
+  flex-wrap: wrap;
+}
+.build-banner-tag {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-warning);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .build-banner-more { display: none; }
+}
