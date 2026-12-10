@@ -10,10 +10,12 @@ import { initCaseStudy } from './case-study.js';
 import { initContactForm } from './contact-form.js';
 import { initDeviceArt } from './device-art.js';
 import { initHeroIntro } from './hero-intro.js';
+import { initRise } from './about-rise.js';
 
 initNav();
 initReveal();
 initCaseStudy();
 initContactForm();
+initRise();
 // The device sequence starts once the About hero has begun its entrance.
 initHeroIntro().then(initDeviceArt, initDeviceArt);
