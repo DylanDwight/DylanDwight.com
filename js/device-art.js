@@ -2,21 +2,22 @@
 // device-art.js — About hero: decorative phone + laptop graphic
 // Steps the "site loads -> works -> looks amazing" sequence by
 // toggling state classes (all motion lives in css/pages.css).
-// Runs only while the graphic is on screen and the tab is
-// visible; with reduced motion it does nothing and the CSS shows
-// the calm final state.
+// The sequence plays once when the graphic comes into view, then
+// the graphic rests in its finished state with the idle float
+// stopped, so nothing keeps moving on its own (WCAG 2.2.2). It
+// plays once more each time it is scrolled back into view. With
+// reduced motion it does nothing and the CSS shows the calm
+// final state.
 // ============================================================
 
-// [ms from cycle start, class, add?]
+// [ms from the start, class, add?]
 const STEPS = [
   [500, 'is-filled', true],    // skeleton bars, then the button
   [2400, 'is-checked', true],  // check badge lands ("works")
   [3200, 'is-bubble', true],   // "and look amazing." pops
   [4450, 'is-bubble', false],  // ...and leaves quickly
-  [9300, 'is-filled', false],  // soft reset before the next loop
-  [9300, 'is-checked', false],
 ];
-const CYCLE = 10000;
+const REST = 4700; // ms: everything has landed; stop the idle float too
 
 export function initDeviceArt() {
   const el = document.querySelector('[data-device-art]');
@@ -27,6 +28,7 @@ export function initDeviceArt() {
   let onScreen = false;   // any part visible: idle float may run
   let inView = false;     // mostly visible: the sequence may start
   let playing = false;
+  let resting = false;    // sequence finished; holding the final state
 
   const clear = () => {
     timers.forEach(clearTimeout);
@@ -34,31 +36,51 @@ export function initDeviceArt() {
   };
   const reset = () => el.classList.remove('is-filled', 'is-checked', 'is-bubble');
 
-  const cycle = () => {
+  // Finished state: screens filled, check shown, no bubble, nothing moving.
+  const rest = () => {
     clear();
+    playing = false;
+    resting = true;
+    el.classList.remove('is-bubble');
+    el.classList.add('is-filled', 'is-checked', 'is-paused');
+  };
+
+  const play = () => {
+    clear();
+    reset();
+    playing = true;
+    resting = false;
     STEPS.forEach(([at, cls, add]) => {
       timers.push(setTimeout(() => el.classList.toggle(cls, add), at));
     });
-    timers.push(setTimeout(cycle, CYCLE));
+    timers.push(setTimeout(rest, REST));
   };
 
   const update = () => {
     const active = onScreen && !document.hidden && !reduced.matches;
-    el.classList.toggle('is-paused', !active);
 
-    if (active && inView && !playing) {
-      // Start from the top once it is properly in view.
-      playing = true;
-      reset();
-      cycle();
-    } else if (!active && playing) {
-      // Out of view or tab hidden: stop, and rest in the finished state.
-      playing = false;
+    if (reduced.matches) {
+      // CSS shows the calm final state itself
       clear();
-      el.classList.remove('is-bubble');
-      el.classList.add('is-filled', 'is-checked');
+      playing = false;
+      resting = false;
+      reset();
+      el.classList.add('is-paused');
+      return;
     }
-    if (reduced.matches) reset(); // CSS shows the calm final state itself
+    // Scrolled fully away: the next time it is in view it may play again.
+    if (!onScreen && resting) resting = false;
+
+    if (active && inView && !playing && !resting) {
+      el.classList.remove('is-paused');
+      play();
+    } else if (!active && playing) {
+      // Out of view or tab hidden mid-sequence: stop in the finished state.
+      rest();
+      if (!onScreen) resting = false;
+    } else if (!playing) {
+      el.classList.add('is-paused');
+    }
   };
 
   if (!('IntersectionObserver' in window)) {

@@ -1830,7 +1830,7 @@ html.intro .header .logo-mark path:nth-of-type(2) {
 html.intro .header .logo-mark .logo-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: logo-pulse 2.8s ease-in-out infinite, intro-node 0.9s var(--ease-out) 0.45s both;
+  animation: logo-pulse 2.8s ease-in-out 1, intro-node 0.9s var(--ease-out) 0.45s both;
 }
 @keyframes intro-node {
   0% { transform: scale(0); }
@@ -2126,7 +2126,10 @@ html.intro-go .hero-actions .btn-primary {
      .is-filled  -> screens fill in (skeleton bars, then the button)
      .is-checked -> the check badge lands on the laptop corner
      .is-bubble  -> the speech bubble pops, then leaves
-     .is-paused  -> off-screen / hidden tab: idle float stops
+     .is-paused  -> sequence finished, off-screen or hidden tab: the
+                    idle float and button glow hold still
+   The sequence plays once per time in view, then everything rests
+   (no endless loop; WCAG 2.2.2).
    Without JS, or with reduced motion, it rests in the calm final
    state: screens filled, check shown, no bubble, no motion. */
 
@@ -2481,6 +2484,10 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   width: calc(100% - var(--ac-pad) * 2);
   height: auto;
   display: block;
+  /* If a file ever fails to load, never print its alt text over the figure
+     (screen readers still read it) */
+  color: transparent;
+  font-size: 0;
 }
 .ac-glow {
   filter: drop-shadow(0 0 22px oklch(from var(--ac-glow) l c h / 0.8));
@@ -2712,6 +2719,9 @@ html:not(.js) .da-check { opacity: 1; transform: translateZ(2.4em); }
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-divider);
 }
+/* Work: no hairline above the résumé link; without the line the extra
+   top padding read as a double gap, so it goes too (64px -> 40px). */
+.work-resume { border-top: 0; padding-top: 0; }
 
 /* ============================================================
    Brand palette (Dec 2026): one loud blue + soft gray
@@ -2748,6 +2758,8 @@ section[aria-labelledby="cta-heading"] {
   --color-primary: #0a0a0c;
   --color-text: #0a0a0c;
   --color-text-muted: #0a0a0c;
+  /* small meta text (the "PDF" after the résumé link): gray failed on blue */
+  --color-text-subtle: #0a0a0c;
   --color-text-inverse: #ffffff;
   --color-divider: rgb(10 10 12 / 0.35);
   background: #67d4ff;
@@ -2765,7 +2777,12 @@ section[aria-labelledby="cta-heading"] h2 {
   font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
   letter-spacing: -0.03em;
   line-height: 1;
+  /* The title is the first thing in the band (no small label above it),
+     so the space above and below the band's content is the same. */
+  margin-top: 0;
 }
+/* No hairline along the top edge of the band */
+section.section[aria-labelledby="cta-heading"] { border-top: 0; }
 section[aria-labelledby="cta-heading"] .lede {
   font-size: var(--text-lg);
   opacity: 0.85;
@@ -2848,6 +2865,13 @@ section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; 
   filter: grayscale(1) contrast(1.15) brightness(1.02);
   mix-blend-mode: multiply;
 }
+/* Drift (js/flow.js): the photo pans a little inside its frame as the
+   page scrolls. At the middle of the screen it sits at the 25% crop. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-home-photo img {
+    object-position: 50% calc(25% + var(--drift, 0) * 16%);
+  }
+}
 .about-home-photo::after {
   content: '';
   position: absolute;
@@ -2925,6 +2949,52 @@ section[aria-labelledby="cta-heading"] :focus-visible { outline-color: #0a0a0c; 
    them (the page reads as one flow), cards without the category row */
 #work, #services { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 #work + #services { padding-top: 0; }
-#work, #services, .about-home { border-top: 0; }
+/* .section.about-home: .about-home alone loses to `.section + .section`
+   (components.css), which left a hairline above the About photo */
+#work, #services, .section.about-home { border-top: 0; }
+/* About: no hairlines between Ideology / Background / Training. The
+   section.section[...] selector (0,2,1) beats `.section + .section`. */
+section.section[aria-labelledby="ideology-heading"],
+section.section[aria-labelledby="background-heading"],
+section.section[aria-labelledby="training-heading"] { border-top: 0; }
+/* Services: same, no hairlines above Approach / Process / What to expect.
+   .section is kept in the selector so the case-study #approach
+   (.cs-section) keeps its own divider. */
+.section#approach, .section#process, .section#expect { border-top: 0; }
+/* With the lines gone, two full section paddings in a row read as a
+   hole. Same trim as Home (#work + #services): one padding between. */
+section.section[aria-labelledby="background-heading"],
+section.section[aria-labelledby="training-heading"],
+.section#process, .section#expect { padding-top: 0; }
+/* The service rows above Approach end with a smaller (tight) padding,
+   so Approach keeps the difference and every gap on the page matches. */
+.section#approach { padding-top: calc(clamp(var(--space-16), 9vw, var(--space-32)) - clamp(var(--space-10), 6vw, var(--space-20))); }
+/* Same flow rule for the line under the hero (inner-page heroes have none) */
+.hero { border-bottom: 0; }
 .work-more { margin-top: var(--space-8); }
 .work-shot-frame { align-self: center; }
+
+/* Inner-page heroes (Work, Services, Contact) no longer have a small label
+   above the title, so the title is the first thing in the hero and takes
+   no extra top margin: the space above it is just the hero's padding. */
+.page-hero .wrap > h1:first-child { margin-top: 0; }
+
+/* Form fields: the edge of a text box must stand out 3:1 from both the
+   field fill and the card (WCAG 1.4.11). #2c2c33 was 1.2:1; #74757c is
+   3.5:1 on the card (#202126) and 4.3:1 on the field fill (#0a0a0c). */
+.inquiry-form input[type='text'],
+.inquiry-form input[type='email'],
+.inquiry-form input[type='tel'],
+.inquiry-form select,
+.inquiry-form textarea { border-color: #74757c; }
+.inquiry-form input[type='text']:hover,
+.inquiry-form input[type='email']:hover,
+.inquiry-form input[type='tel']:hover,
+.inquiry-form select:hover,
+.inquiry-form textarea:hover { border-color: var(--color-text-subtle); }
+/* Contact: no 1px outline around the form card itself; the card's gray
+   fill (#202126) on the page (#0a0a0c) already sets it apart. Transparent
+   rather than 0 so the size and the blue corner marks stay where they were.
+   Field borders and focus rings are unchanged. */
+.cta-panel.inquiry-panel { border-color: transparent; }
+

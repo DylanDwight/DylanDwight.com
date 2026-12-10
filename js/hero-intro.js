@@ -108,9 +108,30 @@ function colorOnFirstCheck(hero, onColor) {
   setTimeout(go, COLOR_FALLBACK);
 }
 
+// If a portrait file fails to download (a network blip, a deploy swapping
+// mid-load), ask for it once more instead of leaving a broken image.
+function retryPortrait(hero) {
+  hero.querySelectorAll('.ac-figure img').forEach((img) => {
+    let tried = false;
+    const retry = () => {
+      if (tried) return;
+      tried = true;
+      setTimeout(() => {
+        const url = new URL(img.currentSrc || img.src, location.href);
+        url.searchParams.set('retry', '1');
+        img.removeAttribute('srcset');
+        img.src = url.href;
+      }, 800);
+    };
+    if (img.complete && img.naturalWidth === 0) retry();
+    else img.addEventListener('error', retry, { once: true });
+  });
+}
+
 export function initHeroIntro() {
   const hero = document.querySelector('[data-hero-intro]');
   if (!hero) return Promise.resolve();
+  retryPortrait(hero);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
